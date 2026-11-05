@@ -90,7 +90,9 @@
 
 <div id="lb"><div class="box" id="lbBox"></div></div>
 
-<script src="data.js?v=20261106b"></script>
-<script src="app.js?v=20261106b"></script>
+<script>
+// data.js is edited from admin.html, so always fetch a fresh copy (new URL every minute).
+document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="app.js?v=20261106b"><\/script>');
+</script>
 </body>
 </html>
