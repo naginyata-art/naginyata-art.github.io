@@ -9,7 +9,7 @@
 window.SITE = {
   name: "Naginyata",
   role: "Illustrator / Artist",
-  introSub: "Digital Art · Traditional",
+  introSub: "Digital Art · Traditional · Other works",
   slogan: "Show my artwork",
   smallText: "Digital and traditional illustration by Naginyata.",
   avatar: "images/profile.webp",
@@ -32,15 +32,39 @@ window.SITE = {
   ],
 
   // Tab order on the My Work screen ("All" is added last automatically)
-  categories: ["Digital Art", "Traditional"],
+  categories: ["Digital Art", "Traditional", "Other"],
 
   artworks: [
-    { title: "Moon and Ridges", alt: "Moon and Ridges (sample)", category: "Digital Art", image: "images/sample-01.svg", sample: true },
-    { title: "Waves", alt: "Waves (sample)", category: "Digital Art", image: "images/sample-02.svg", sample: true },
-    { title: "Circles", alt: "Circles (sample)", category: "Traditional", image: "images/sample-03.svg", sample: true },
-    { title: "Diagonal", alt: "Diagonal (sample)", category: "Digital Art", image: "images/sample-04.svg", sample: true },
-    { title: "Mountains", alt: "Mountains (sample)", category: "Traditional", image: "images/sample-05.svg", sample: true },
-    { title: "Dots", alt: "Dots (sample)", category: "Digital Art", image: "images/sample-06.svg", sample: true }
+    { title: "Untitled 01", category: "Digital Art", image: "images/art/digital-01.webp", thumb: "images/thumbs/digital-01.webp" },
+    { title: "Untitled 02", category: "Digital Art", image: "images/art/digital-02.webp", thumb: "images/thumbs/digital-02.webp" },
+    { title: "Untitled 03", category: "Digital Art", image: "images/art/digital-03.webp", thumb: "images/thumbs/digital-03.webp" },
+    { title: "Untitled 04", category: "Digital Art", image: "images/art/digital-04.webp", thumb: "images/thumbs/digital-04.webp" },
+    { title: "Untitled 05", category: "Digital Art", image: "images/art/digital-05.webp", thumb: "images/thumbs/digital-05.webp" },
+    { title: "Untitled 06", category: "Digital Art", image: "images/art/digital-06.webp", thumb: "images/thumbs/digital-06.webp" },
+    { title: "Untitled 07", category: "Digital Art", image: "images/art/digital-07.webp", thumb: "images/thumbs/digital-07.webp" },
+    { title: "Untitled 08", category: "Digital Art", image: "images/art/digital-08.webp", thumb: "images/thumbs/digital-08.webp" },
+    { title: "Untitled 09", category: "Digital Art", image: "images/art/digital-09.webp", thumb: "images/thumbs/digital-09.webp" },
+    { title: "Untitled 10", category: "Digital Art", image: "images/art/digital-10.webp", thumb: "images/thumbs/digital-10.webp" },
+    { title: "Untitled 11", category: "Digital Art", image: "images/art/digital-11.webp", thumb: "images/thumbs/digital-11.webp" },
+    { title: "Untitled 12", category: "Digital Art", image: "images/art/digital-12.webp", thumb: "images/thumbs/digital-12.webp" },
+    { title: "Untitled 13", category: "Digital Art", image: "images/art/digital-13.webp", thumb: "images/thumbs/digital-13.webp" },
+    { title: "Untitled 14", category: "Digital Art", image: "images/art/digital-14.webp", thumb: "images/thumbs/digital-14.webp" },
+    { title: "Untitled 15", category: "Digital Art", image: "images/art/digital-15.webp", thumb: "images/thumbs/digital-15.webp" },
+    { title: "Untitled 01", category: "Traditional", image: "images/art/trad-01.webp", thumb: "images/thumbs/trad-01.webp" },
+    { title: "Untitled 02", category: "Traditional", image: "images/art/trad-02.webp", thumb: "images/thumbs/trad-02.webp" },
+    { title: "Untitled 03", category: "Traditional", image: "images/art/trad-03.webp", thumb: "images/thumbs/trad-03.webp" },
+    { title: "Untitled 04", category: "Traditional", image: "images/art/trad-04.webp", thumb: "images/thumbs/trad-04.webp" },
+    { title: "Untitled 05", category: "Traditional", image: "images/art/trad-05.webp", thumb: "images/thumbs/trad-05.webp" },
+    { title: "Untitled 06", category: "Traditional", image: "images/art/trad-06.webp", thumb: "images/thumbs/trad-06.webp" },
+    { title: "Untitled 07", category: "Traditional", image: "images/art/trad-07.webp", thumb: "images/thumbs/trad-07.webp" },
+    { title: "Untitled 01", category: "Other", image: "images/art/other-01.webp", thumb: "images/thumbs/other-01.webp" },
+    { title: "Untitled 02", category: "Other", image: "images/art/other-02.webp", thumb: "images/thumbs/other-02.webp" },
+    { title: "Untitled 03", category: "Other", image: "images/art/other-03.webp", thumb: "images/thumbs/other-03.webp" },
+    { title: "Untitled 04", category: "Other", image: "images/art/other-04.webp", thumb: "images/thumbs/other-04.webp" },
+    { title: "Untitled 05", category: "Other", image: "images/art/other-05.webp", thumb: "images/thumbs/other-05.webp" },
+    { title: "Untitled 06", category: "Other", image: "images/art/other-06.webp", thumb: "images/thumbs/other-06.webp" },
+    { title: "Untitled 07", category: "Other", image: "images/art/other-07.webp", thumb: "images/thumbs/other-07.webp" },
+    { title: "Untitled 08", category: "Other", image: "images/art/other-08.webp", thumb: "images/thumbs/other-08.webp" }
   ],
 
   // Contact form endpoint (leave "" until set up).
