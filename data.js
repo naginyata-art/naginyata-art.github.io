@@ -14,19 +14,21 @@ window.SITE = {
   smallText: "Digital and traditional illustration by Naginyata.",
   avatar: "images/profile.webp",
 
-  // Sample text. The real profile will replace it.
   about: [
-    "Hi, I'm Naginyata, an illustrator and artist working in both digital and traditional media.",
-    "I love drawing quiet, natural scenes and characters, and I care about keeping each piece calm and clear.",
-    "Commissions and collaborations are welcome. (Sample text: the real profile goes here.)"
+    "Hello, I'm Naginyata.",
+    "I'm a digital artist and an illustrator with 5+ years of experience in the industry.",
+    "I have worked on multiple projects such as character design, game art and sprites, promotional art and indie projects.",
+    "I'm also a traditional artist and have been reviewing art supplies for multiple brands as well as independently reviewed products.",
+    "Email: naginyata.draws@gmail.com"
   ],
 
-  // Shown as the 3 boxes on the About Me screen.
+  // Shown as boxes on the About Me screen.
   // Leave url empty ("") to show the link as "coming soon"
   links: [
     { label: "X (Twitter)", handle: "@NagiNyata", url: "https://x.com/NagiNyata" },
     { label: "Instagram", handle: "@naginyata", url: "https://www.instagram.com/naginyata" },
-    { label: "Fanbox / Patreon / Ko-fi", handle: "", url: "" }
+    { label: "Facebook", handle: "", url: "https://www.facebook.com/share/1CZReB86FP/" },
+    { label: "VGen", handle: "vgen.co/naginyata", url: "https://vgen.co/naginyata" }
   ],
 
   // Tab order on the My Work screen ("All" is added last automatically)

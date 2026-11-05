@@ -90,7 +90,7 @@ header .wrap{display:flex;align-items:center;height:60px}
 .about{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
 .about p{color:var(--gray);font-size:15px}
 .about p+p{margin-top:10px}
-.lboxes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.lboxes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
 .lbox{display:flex;flex-direction:column;justify-content:center;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--black-card);font-size:14px;font-weight:600;min-height:76px}
 .lbox small{color:var(--gray);font-weight:400;font-size:12px}
 a.lbox:hover{border-color:var(--gray)}
