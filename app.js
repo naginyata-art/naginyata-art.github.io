@@ -8,7 +8,7 @@
     en:{start:"Start",clickStart:"click to start",home:"Home",myWork:"My work",aboutMe:"About me",workWithMe:"Work with me",
       lead:"Commissions, collaborations, or just a hello \u2014 tell me what you have in mind \u2728",
       fName:"NAME",fType:"TYPE OF REQUEST",fMsg:"MESSAGE",send:"Send message",select:"Select...",all:"All",
-      rights:"All artwork rights reserved by the artist.",credit:"Credits",creditBy:"Website by",creditName:"Iroha Mint (Minato Hiro)",soon:"coming soon",empty:"No works in this category yet.",hi:"hi!",
+      rights:"All artwork rights reserved by the artist.",credit:"Credits",creditBy:"Website by",creditName:"IROHA MINTO (Minato Hiro)",soon:"coming soon",empty:"No works in this category yet.",hi:"hi!",
       prev:"Previous",next:"Next",close:"Close",
       eName:"Please enter your name.",eType:"Please choose a type of request.",eMsg:"Please write your message.",
       check:"Please check the highlighted fields.",
