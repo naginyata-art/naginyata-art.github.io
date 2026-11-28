@@ -555,3 +555,7 @@ html[lang="ja"] .about p{word-break:auto-phrase;text-wrap:pretty}
 .art:nth-child(4n)::after{background:var(--tp),rgba(255,217,102,.93)}
 .art:nth-child(2n+1)::after{content:"";position:absolute;z-index:3;bottom:-9px;left:-18px;width:80px;height:26px;transform:rotate(36deg);pointer-events:none;background:var(--tp),rgba(255,143,184,.93);clip-path:polygon(0 0,4% 25%,0 50%,4% 75%,0 100%,100% 100%,96% 75%,100% 50%,96% 25%,100% 0);filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .art:nth-child(3n+1):nth-child(2n+1)::after{background:var(--tp),rgba(143,227,208,.93)}
+
+/* tape: top only on each artwork; none on home menu buttons */
+.menu a::before,.menu a::after{display:none!important}
+.art::after,.art:nth-child(2n)::after,.art:nth-child(4n)::after,.art:nth-child(2n+1)::after{display:none!important;content:none!important}
