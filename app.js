@@ -70,7 +70,7 @@
     $("ldTitle").textContent=p[0].title;
     $("ldMeta").innerHTML=esc(S.name)+(p[0].year?", "+esc(p[0].year):"")+"<br>"+esc(p[0].category||"Illustration");
     $("ldMini").innerHTML=p.slice(1).map(function(w,i){return '<figure><img src="'+esc(w.thumb||w.image)+'" alt=""><figcaption>'+rom[i+1]+'. '+esc(w.title)+'</figcaption></figure>'}).join("");
-    $("ldCap").textContent="Now preparing the exhibition";
+    $("ldCap").innerHTML='NOW LOADING<span class="dots"><i>.</i><i>.</i><i>.</i></span>';
     ld.className=""; void ld.offsetWidth; ld.className="on";
     var t0=Date.now(), DUR=1350, swapped=false;
     (function tick(){

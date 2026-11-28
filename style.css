@@ -376,3 +376,20 @@ footer{font-family:var(--hand2);font-size:15px;border-top:2px dashed rgba(255,14
 #lb p{font-family:var(--serif);font-style:italic;font-size:20px;color:#efe8f7;letter-spacing:.02em}
 #lb .lb-img{border:14px solid #e7d6a8;outline:1px solid rgba(0,0,0,.4);box-shadow:0 30px 60px rgba(0,0,0,.65);transform:none;border-radius:2px}
 @keyframes lbIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+
+
+/* loading v4: artwork centered, clearly "loading" */
+#loading{flex-direction:column;gap:3.2vh;justify-content:center;text-align:center}
+.gl-mat{width:min(70vw,40vh);padding:14px}
+.gl-frame{padding:11px}
+.gl-plaque{width:min(86vw,460px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.gl-title{font-size:clamp(28px,4.4vh + 1vw,48px);margin:8px 0 8px}
+.gl-rule{margin:0 auto 10px}
+.gl-meta{font-size:17px;line-height:1.4}
+.gl-mini{display:none}
+.gl-prog{width:100%;margin-top:2.4vh;order:5}
+.gl-now{order:6;margin-top:14px;font-family:var(--cap);font-style:normal;font-size:15px;letter-spacing:.38em;color:var(--gold);text-transform:uppercase}
+.gl-now .dots i{font-style:normal}
+.gl-pct{text-align:right}
+@media(max-height:620px){.gl-meta{display:none}.gl-title{font-size:26px}}
+.gl-mat{width:min(66vw,34vh)}#loading{gap:2.6vh}
