@@ -563,3 +563,7 @@ html[lang="ja"] .about p{word-break:auto-phrase;text-wrap:pretty}
 /* footer: copyright on its own line, rights sentence never splits mid-word */
 footer .wrap > [data-i="rights"]{display:block;margin-top:4px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 html[lang="ja"] footer .wrap > [data-i="rights"]{font-size:13px;letter-spacing:.02em}
+
+/* header stays pinned at the top while scrolling */
+header{position:sticky!important;top:0;z-index:40!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(47,42,58,.94)}
+html,body{overflow-x:clip}
