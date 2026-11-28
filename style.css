@@ -488,3 +488,11 @@ html[lang="ja"] footer{font-size:14px;letter-spacing:.04em}
 .art{padding:10px 10px 12px}
 .art .cap{position:static;left:auto;right:auto;bottom:auto;padding:10px 2px 0;line-height:1.35;word-break:auto-phrase}
 @media(prefers-reduced-motion:reduce){.art,.art.in{animation:none}}
+
+/* iOS Safari: multi-column + transforms leaves some cards unpainted -> use plain grid, simple transforms */
+.grid{display:grid;column-count:auto;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{gap:14px 12px}}
+.art,.art.in{margin:0;animation:none;transform:rotate(var(--r,0deg));opacity:1;will-change:auto}
+.art:hover,.art:focus-visible,.art.in:hover,.art.in:focus-visible{transform:rotate(var(--r,0deg)) scale(1.04) translateY(-4px)}
+.art .thumb::after{display:none}
