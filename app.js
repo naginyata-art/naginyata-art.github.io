@@ -177,6 +177,7 @@
   var screens = ["home","work","about","contact"];
   function show(h){
     screens.forEach(function(s){ $(s).classList.toggle("on", s === h); });
+    document.body.classList.toggle("sub", h !== "home");
     window.scrollTo(0,0);
     if(h==="work"){ loadEmbeds(); revealCards(); }
   }

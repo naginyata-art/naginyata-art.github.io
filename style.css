@@ -567,3 +567,11 @@ html[lang="ja"] footer .wrap > [data-i="rights"]{font-size:13px;letter-spacing:.
 /* header stays pinned at the top while scrolling */
 header{position:sticky!important;top:0;z-index:40!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(47,42,58,.94)}
 html,body{overflow-x:clip}
+
+/* always-available back button in the pinned header (sub pages only) */
+.hback{display:none;align-items:center;gap:6px;margin-right:auto;padding:7px 16px;border-radius:999px;border:2px solid var(--pink,#ff8fb8);color:var(--pink,#ff8fb8);font-family:var(--hand2);font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap;background:rgba(255,143,184,.12)}
+.hback:active{transform:scale(.96)}
+body.sub .hback{display:inline-flex}
+body.sub header .logo{display:none}
+section .back{display:none}
+@media(min-width:640px){body.sub header .logo{display:block;margin:0 auto 0 14px}.hback{margin-right:0}}
