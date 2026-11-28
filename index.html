@@ -8,9 +8,13 @@
 <meta name="theme-color" content="#2f2a3a">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261106b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261128a">
 </head>
 <body class="lock">
+
+<div id="doodles" aria-hidden="true"></div>
 
 <div id="intro" role="dialog" aria-label="Opening">
   <div>
@@ -34,8 +38,9 @@
       <nav class="menu" id="menu" aria-label="Main menu"></nav>
       <div class="slogan">
         <h1 id="slogan"></h1>
-        <div class="bar"></div>
+        <svg class="scribble" viewBox="0 0 240 24" aria-hidden="true"><path d="M3 15 C 30 3, 50 24, 80 12 S 130 4, 160 14 S 215 22, 237 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
         <p id="small"></p>
+        <div class="mascot" id="mascot" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -85,14 +90,16 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> <span id="foot"></span>. All artwork rights reserved by the artist.</div>
+  <div class="wrap">© <span id="year"></span> <span id="foot"></span>. All artwork rights reserved by the artist. <span class="heart">&#9825;</span></div>
 </footer>
 
-<div id="lb"><div class="box" id="lbBox"></div></div>
+<div id="cutin" aria-hidden="true"><div class="ci-band b1"></div><div class="ci-band b2"></div><div class="ci-lines"></div><div class="ci-frame"><img id="ciImg" alt=""></div><div class="ci-txt"><b id="ciName"></b><small id="ciTitle"></small></div></div>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="lb"><button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous">&#8249;</button><div class="box" id="lbBox"></div><button class="lb-nav next" id="lbNext" type="button" aria-label="Next">&#8250;</button><button class="lb-x" id="lbX" type="button" aria-label="Close">&times;</button><div class="lb-count" id="lbCount"></div></div>
 
 <script>
 // data.js is edited from admin.html, so always fetch a fresh copy (new URL every minute).
-document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="app.js?v=20261106b"><\/script>');
+document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="app.js?v=20261128a"><\/script>');
 </script>
 </body>
 </html>
