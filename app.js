@@ -53,16 +53,38 @@
     window.scrollTo(0,0);
     if(h==="work"){ loadEmbeds(); revealCards(); }
   }
-  var routed = false, wipeT = null;
+  var routed = false, loadT = null, busy = false;
+  var tips = {home:"Back to the lobby", work:"Gallery stage", about:"Meet the artist", contact:"Quest board: send a request"};
+  function pick(n){
+    var pool=(S.artworks||[]).filter(function(w){return w.image}), out=[];
+    while(pool.length && out.length<n){ out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+    return out;
+  }
+  function loadingScreen(h){
+    var ld=$("loading"), p=pick(3);
+    if(!p.length){ show(h); return; }
+    busy = true;
+    $("ldImg").src=p[0].image; $("ldNo").textContent="No."+(S.artworks.indexOf(p[0])+1);
+    $("ldMini").innerHTML=p.slice(1).map(function(w){return '<img src="'+esc(w.thumb||w.image)+'" alt="">'}).join("");
+    $("ldCap").textContent=(tips[h]||"")+" \u00B7 "+p[0].title+(p[0].category?" \u00B7 "+p[0].category:"");
+    if(S.avatar) $("ldRun").src=S.avatar;
+    ld.className=""; void ld.offsetWidth; ld.className="on";
+    var t0=Date.now(), DUR=1350, swapped=false;
+    (function tick(){
+      var k=Math.min(1,(Date.now()-t0)/DUR), v=Math.round(100*(1-Math.pow(1-k,2.2)));
+      $("ldFill").style.width=v+"%"; $("ldRun").style.left=v+"%"; $("ldPct").textContent=v;
+      if(k>=.85 && !swapped){ swapped=true; show(h); }
+      if(k<1){ loadT=requestAnimationFrame(tick); }
+      else { ld.className="out"; setTimeout(function(){ ld.className=""; busy=false; },380); }
+    })();
+  }
+  $("loading").addEventListener("click",function(){ /* tap to wait; no skip so the page always swaps under cover */ });
   function route(){
     var h = (location.hash || "#home").slice(1);
     if(screens.indexOf(h) < 0) h = "home";
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(!routed || calm){ routed = true; show(h); return; }
-    // swap the page only while the bars fully cover the screen
-    var wp=$("wipe"); wp.className=""; void wp.offsetWidth; wp.className="go";
-    clearTimeout(wipeT); wipeT = setTimeout(function(){ show(h); }, 330);
-    setTimeout(function(){ wp.className=""; }, 760);
+    if(!routed || calm || busy){ routed = true; if(busy){ cancelAnimationFrame(loadT); busy=false; $("loading").className=""; } show(h); return; }
+    loadingScreen(h);
   }
   window.addEventListener("hashchange", route);
   route();
