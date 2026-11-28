@@ -435,3 +435,11 @@ footer{font-family:var(--hand2);font-size:15px;border-top:2px dashed rgba(255,14
 .ct-txt{position:relative;left:auto;right:auto;bottom:auto;margin-top:3.2vh;flex:none}
 .ct-mat img{max-width:min(70vw,40vh);max-height:42vh}
 .ct-spot{top:44%}
+
+/* show the whole artwork: frame fits the image, nothing cropped */
+.gl-mat{width:auto;aspect-ratio:auto;display:inline-block;overflow:hidden;line-height:0;padding:14px}
+.gl-mat img{width:auto;height:auto;max-width:min(80vw,64vh);max-height:40vh;object-fit:contain;display:block;animation:kb2 2.2s ease-out forwards}
+@keyframes kb2{from{transform:scale(1.07)}to{transform:scale(1)}}
+.ct-mat{line-height:0}
+.ct-mat img{max-width:min(80vw,64vh);max-height:44vh;object-fit:contain}
+@media(max-width:720px){.gl-mat img{max-width:76vw;max-height:36vh}}
