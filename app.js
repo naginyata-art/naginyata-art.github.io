@@ -15,26 +15,42 @@
   function introPops(){
     var pool=(S.artworks||[]).filter(function(w){return w.thumb||w.image});
     if(!pool.length || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var box=$("introArts"), last=-1;
+    var box=$("introArts"), active=[], deck=[];
+    function nextIdx(){
+      // shuffled deck so every artwork appears once before any repeats; never one that is on screen now
+      for(var guard=0; guard<2; guard++){
+        if(!deck.length){ deck = pool.map(function(_,i){return i}).sort(function(){return Math.random()-.5}); }
+        for(var d=0; d<deck.length; d++){
+          if(!active.some(function(p){return p.i===deck[d]})) return deck.splice(d,1)[0];
+        }
+        deck = [];
+      }
+      return -1;
+    }
+    function hits(a,b,m){ return a.x < b.x+b.w+m && a.x+a.w+m > b.x && a.y < b.y+b.h+m && a.y+a.h+m > b.y; }
     function spawn(){
       if($("intro").classList.contains("off") || $("intro").style.display==="none"){ clearInterval(timer); return; }
-      var narrow = window.innerWidth < 720, x, y, tries = 0, inCenter;
-      do{
-        x = 1 + Math.random()*86; y = 2 + Math.random()*84; tries++;
-        inCenter = narrow ? (y>24 && y<70) : (x>10 && x<80 && y>14 && y<72);
-      } while(inCenter && tries<40);
-      if(inCenter) return;
-      var i; do{ i=Math.floor(Math.random()*pool.length); }while(i===last && pool.length>1); last=i;
-      var w=pool[i], size = narrow ? 62+Math.random()*44 : 80+Math.random()*60;
+      var W=window.innerWidth, H=window.innerHeight, narrow = W < 720;
+      var size = narrow ? 62+Math.random()*40 : 80+Math.random()*60, h = size*1.45, tries=0, r=null;
+      // keep clear of the title block in the middle
+      var keep = narrow ? {x:0,y:H*.24,w:W,h:H*.46} : {x:W*.10,y:H*.14,w:W*.70,h:H*.58};
+      while(tries++ < 60){
+        var c = {x: 8+Math.random()*(W-size-16), y: 8+Math.random()*(H-h-16), w:size+16, h:h+16};
+        if(hits(c,keep,0)) continue;
+        if(active.some(function(p){return hits(c,p,10)})) continue;
+        r=c; break;
+      }
+      if(!r) return;
+      var i = nextIdx(); if(i<0) return;
+      var w=pool[i], rec={i:i,x:r.x,y:r.y,w:r.w,h:r.h};
       var el=document.createElement("div"); el.className="ipop";
-      el.style.cssText="left:"+x+"%;top:"+y+"%;width:"+size+"px;--rot:"+(Math.random()*16-8).toFixed(1)+"deg;animation-duration:"+(3200+Math.random()*1800)+"ms";
+      el.style.cssText="left:"+Math.round(r.x)+"px;top:"+Math.round(r.y)+"px;width:"+Math.round(size)+"px;--rot:"+(Math.random()*12-6).toFixed(1)+"deg;animation-duration:"+(3600+Math.random()*1400)+"ms";
       el.innerHTML='<img src="'+esc(w.thumb||w.image)+'" alt="">';
-      box.appendChild(el);
-      setTimeout(function(){ el.remove(); }, 5200);
-      while(box.children.length > 9) box.removeChild(box.firstChild);
+      box.appendChild(el); active.push(rec);
+      setTimeout(function(){ el.remove(); active.splice(active.indexOf(rec),1); }, 5200);
     }
-    var timer=setInterval(spawn, 520);
-    for(var k=0;k<4;k++) setTimeout(spawn, k*160);
+    var timer=setInterval(spawn, 560);
+    for(var k=0;k<4;k++) setTimeout(spawn, k*170);
   }
   if(!seen) introPops();
   function playCutIn(){
