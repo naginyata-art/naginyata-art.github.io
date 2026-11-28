@@ -3,6 +3,10 @@
   var $ = function(id){return document.getElementById(id)};
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
+  // Placeholder names ("Untitled 01") are never shown: use "Plate NN" until a real title is set.
+  function plate(w){ var n = (S.artworks||[]).indexOf(w) + 1; return "Plate " + ("0"+n).slice(-2); }
+  function nameOf(w){ return (!w.title || /^untitled/i.test(w.title.trim())) ? plate(w) : w.title; }
+
   // ---- opening (Start screen) ----
   $("iTitle").textContent = S.name + " portfolio";
   $("iSub").textContent = S.introSub;
@@ -57,7 +61,7 @@
     var pool = (S.artworks||[]).filter(function(w){return w.image});
     if(!pool.length || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     var w = pool[Math.floor(Math.random()*pool.length)], ci = $("cutin");
-    $("ciImg").src = w.image; $("ciName").textContent = S.name; $("ciTitle").textContent = w.title + (w.category ? " \u00B7 " + w.category : "");
+    $("ciImg").src = w.image; $("ciName").textContent = S.name; $("ciTitle").textContent = nameOf(w) + (w.category ? " \u00B7 " + w.category : "");
     ci.className = ""; void ci.offsetWidth; ci.className = "on";
     var end = function(){ ci.className = ""; ci.onclick = null; };
     ci.onclick = end; setTimeout(end, 2900);
@@ -112,10 +116,10 @@
     busy = true;
     var rom=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
     $("ldImg").src=p[0].image;
-    $("ldEx").textContent="Plate "+("0"+(S.artworks.indexOf(p[0])+1)).slice(-2)+" \u2014 "+(tips[h]||"");
-    $("ldTitle").textContent=p[0].title;
+    $("ldEx").textContent=(tips[h]||"");
+    $("ldTitle").textContent=nameOf(p[0]);
     $("ldMeta").innerHTML=esc(S.name)+(p[0].year?", "+esc(p[0].year):"")+"<br>"+esc(p[0].category||"Illustration");
-    $("ldMini").innerHTML=p.slice(1).map(function(w,i){return '<figure><img src="'+esc(w.thumb||w.image)+'" alt=""><figcaption>'+rom[i+1]+'. '+esc(w.title)+'</figcaption></figure>'}).join("");
+    $("ldMini").innerHTML=p.slice(1).map(function(w,i){return '<figure><img src="'+esc(w.thumb||w.image)+'" alt=""><figcaption>'+rom[i+1]+'. '+esc(nameOf(w))+'</figcaption></figure>'}).join("");
     $("ldCap").innerHTML='NOW LOADING<span class="dots"><i>.</i><i>.</i><i>.</i></span>';
     ld.className=""; void ld.offsetWidth; ld.className="on";
     var t0=Date.now(), DUR=2600, swapped=false;
@@ -179,18 +183,18 @@
   // ---- My work gallery ----
   var lastFocus = null;
   function card(a,i){
-    var label = a.alt || a.title;
+    var label = a.alt || nameOf(a);
     var small = a.thumb || a.image; // small image for the grid, full image for the lightbox
-    var th = small ? '<img loading="lazy" decoding="async" src="'+esc(small)+'" alt="'+esc(label)+'">' : '<div class="ph">'+esc(a.title)+'</div>';
+    var th = small ? '<img loading="lazy" decoding="async" src="'+esc(small)+'" alt="'+esc(label)+'">' : '<div class="ph">'+esc(nameOf(a))+'</div>';
     var tag = a.sample ? '<span class="tag">SAMPLE</span>' : '';
-    return '<div class="art" tabindex="0" role="button" aria-label="'+esc(label)+'" data-i="'+i+'"><div class="thumb">'+th+'</div>'+tag+'<div class="cap">'+esc(a.title)+(a.category?' · '+esc(a.category):'')+'</div></div>';
+    return '<div class="art" tabindex="0" role="button" aria-label="'+esc(label)+'" data-i="'+i+'"><div class="thumb">'+th+'</div>'+tag+'<div class="cap">'+esc(nameOf(a))+(a.category?' · '+esc(a.category):'')+'</div></div>';
   }
   var lbList = [], lbIdx = 0;
   function showLB(i){
     lbIdx = (i + lbList.length) % lbList.length;
     var a = lbList[lbIdx];
-    $("lbBox").innerHTML = (a.image?'<img class="lb-img" src="'+esc(a.image)+'" alt="'+esc(a.alt||a.title)+'">':'<div class="ph"></div>')
-      + '<p>'+esc(a.title)+(a.category?' \u00B7 '+esc(a.category):'')+(a.year?' \u00B7 '+esc(a.year):'')+'</p>';
+    $("lbBox").innerHTML = (a.image?'<img class="lb-img" src="'+esc(a.image)+'" alt="'+esc(a.alt||nameOf(a))+'">':'<div class="ph"></div>')
+      + '<p>'+esc(nameOf(a))+(a.category?' \u00B7 '+esc(a.category):'')+(a.year?' \u00B7 '+esc(a.year):'')+'</p>';
     $("lbCount").textContent = (lbIdx+1) + " / " + lbList.length;
     var multi = lbList.length > 1; $("lbPrev").style.display = $("lbNext").style.display = multi ? "" : "none";
     $("lb").style.setProperty("--bg", a.image ? "url('"+a.image+"')" : "none");
