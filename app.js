@@ -7,6 +7,26 @@
   function plate(w){ var n = (S.artworks||[]).indexOf(w) + 1; return "Plate " + ("0"+n).slice(-2); }
   function nameOf(w){ return (!w.title || /^untitled/i.test(w.title.trim())) ? plate(w) : w.title; }
 
+  // ---- image warm-up: load full-size artworks quietly so the loading/cut-in screens never wait ----
+  var ready = {};
+  function warm(w, cb){
+    if(!w.image || ready[w.image]){ if(cb) cb(); return; }
+    var im = new Image(); im.decoding = "async";
+    im.onload = im.onerror = function(){ ready[w.image] = true; if(cb) cb(); };
+    im.src = w.image;
+  }
+  function warmAll(){
+    var q = (S.artworks||[]).filter(function(w){return w.image}).sort(function(){return Math.random()-.5}), run = 0;
+    (function next(){
+      if(!q.length) return;
+      if(run >= 2){ setTimeout(next, 250); return; }
+      run++; warm(q.shift(), function(){ run--; });
+      setTimeout(next, 120);
+    })();
+  }
+  // start right away: the opening takes a while, so most images are ready by the time Start is pressed
+  setTimeout(warmAll, 300);
+
   // ---- opening (Start screen) ----
   $("iTitle").textContent = S.name + " portfolio";
   $("iSub").textContent = S.introSub;
@@ -62,8 +82,9 @@
   function playCutIn(){
     var pool = (S.artworks||[]).filter(function(w){return w.image});
     if(!pool.length || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var rdy = pool.filter(function(x){return ready[x.image]}); if(rdy.length) pool = rdy;
     var w = pool[Math.floor(Math.random()*pool.length)], ci = $("cutin");
-    $("ciImg").src = w.image; $("ciName").textContent = S.name; $("ciTitle").textContent = nameOf(w) + (w.category ? " \u00B7 " + w.category : "");
+    $("ciImg").src = (ready[w.image] || !w.thumb) ? w.image : w.thumb; if(!ready[w.image]) warm(w, function(){ $("ciImg").src = w.image; }); $("ciName").textContent = S.name; $("ciTitle").textContent = nameOf(w) + (w.category ? " \u00B7 " + w.category : "");
     ci.className = ""; void ci.offsetWidth; ci.className = "on";
     var end = function(){ ci.className = ""; ci.onclick = null; };
     ci.onclick = end; setTimeout(end, 2900);
@@ -108,7 +129,8 @@
   var routed = false, loadT = null, busy = false;
   var tips = {home:"Entrance", work:"The Gallery", about:"The Artist", contact:"Commissions"};
   function pick(n){
-    var pool=(S.artworks||[]).filter(function(w){return w.image}), out=[];
+    var pool=(S.artworks||[]).filter(function(w){return w.image && ready[w.image]}), out=[];
+    if(pool.length < n) pool=(S.artworks||[]).filter(function(w){return w.image});
     while(pool.length && out.length<n){ out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
     return out;
   }
@@ -117,7 +139,7 @@
     if(!p.length){ show(h); return; }
     busy = true;
     var rom=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
-    $("ldImg").src=p[0].image;
+    if(ready[p[0].image] || !p[0].thumb){ $("ldImg").src=p[0].image; } else { $("ldImg").src=p[0].thumb; warm(p[0], (function(w){ return function(){ if($("loading").className==="on") $("ldImg").src=w.image; }; })(p[0])); }
     $("ldEx").textContent=(tips[h]||"");
     $("ldTitle").textContent=nameOf(p[0]);
     $("ldMeta").innerHTML=esc(S.name)+(p[0].year?", "+esc(p[0].year):"")+"<br>"+esc(p[0].category||"Illustration");
