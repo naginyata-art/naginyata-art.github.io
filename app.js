@@ -35,10 +35,10 @@
     function spawn(){
       if($("intro").classList.contains("off") || $("intro").style.display==="none"){ clearInterval(timer); return; }
       var W=window.innerWidth, H=window.innerHeight, narrow = W < 720;
-      var size = narrow ? 62+Math.random()*40 : 80+Math.random()*60, h = size*1.45, tries=0, r=null;
+      var size = narrow ? 50+Math.random()*30 : 66+Math.random()*44, h = size*1.45, tries=0, r=null;
       // keep clear of the title block in the middle
       var keep = narrow ? {x:0,y:H*.24,w:W,h:H*.46} : {x:W*.10,y:H*.14,w:W*.70,h:H*.58};
-      while(tries++ < 60){
+      while(tries++ < 120){
         var c = {x: 8+Math.random()*(W-size-16), y: 8+Math.random()*(H-h-16), w:size+16, h:h+16};
         if(hits(c,keep,0)) continue;
         if(active.some(function(p){return hits(c,p,10)})) continue;
@@ -53,8 +53,10 @@
       box.appendChild(el); active.push(rec);
       setTimeout(function(){ el.remove(); active.splice(active.indexOf(rec),1); }, 5200);
     }
-    var timer=setInterval(spawn, 560);
-    for(var k=0;k<4;k++) setTimeout(spawn, k*170);
+    // keep about 8 on screen at all times (a new one is added whenever there is room)
+    var TARGET = 8;
+    var timer=setInterval(function(){ if(active.length < TARGET) spawn(); }, 240);
+    for(var k=0;k<TARGET;k++) setTimeout(spawn, k*140);
   }
   if(!seen) introPops();
   function playCutIn(){
