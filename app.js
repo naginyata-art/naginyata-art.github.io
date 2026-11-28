@@ -8,6 +8,10 @@
   $("iSub").textContent = S.introSub;
   var seen = false;
   try { seen = sessionStorage.getItem("seen") === "1"; } catch(e){}
+  // The opening always leads to the home screen, even if the URL points at another page.
+  if(!seen && location.hash && location.hash !== "#home"){
+    try{ history.replaceState(null,"",location.pathname+location.search+"#home"); }catch(e){ location.hash = "#home"; }
+  }
   function introPops(){
     var pool=(S.artworks||[]).filter(function(w){return w.thumb||w.image});
     if(!pool.length || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
@@ -43,6 +47,7 @@
     ci.onclick = end; setTimeout(end, 2900);
   }
   function closeIntro(){
+    if(location.hash && location.hash !== "#home"){ location.hash = "#home"; }
     playCutIn();
     $("intro").classList.add("off");
     document.body.classList.remove("lock");
