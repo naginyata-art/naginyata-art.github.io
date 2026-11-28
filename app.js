@@ -121,7 +121,7 @@
 
   // ---- contact ----
   $("ft").innerHTML = '<option value="">Select...</option>' + (S.contactTypes||["Other"]).map(function(t){return '<option>'+esc(t)+'</option>'}).join("");
-  var fields = [["fn","en","Please enter your name."],["fe","ee","Please enter a valid email address."],["ft","et","Please choose a type of request."],["fm","em","Please write your message."]];
+  var fields = [["fn","en","Please enter your name."],["ft","et","Please choose a type of request."],["fm","em","Please write your message."]];
   function validate(){
     var ok = true, first = null;
     fields.forEach(function(f){
@@ -138,11 +138,11 @@
     e.preventDefault();
     var note=$("note");
     if(!validate()){ note.textContent="Please check the highlighted fields."; return; }
-    var data={name:$("fn").value.trim(),email:$("fe").value.trim(),type:$("ft").value,message:$("fm").value.trim()};
+    var data={name:$("fn").value.trim(),type:$("ft").value,message:$("fm").value.trim()};
     if(!S.contactEndpoint){
       // Not connected to a sending service yet: be honest, open the visitor's mail app instead.
-      note.textContent="This form isn't connected yet. Opening your mail app so you can send it from there. If nothing opens, please DM on X instead.";
-      var body=data.message+"\n\n— "+data.name+" ("+data.email+")";
+      note.textContent="This form isn't connected yet. Opening your mail app so you can send it from there (your own address is added automatically). If nothing opens, please DM on X instead.";
+      var body=data.message+"\n\n— "+data.name;
       location.href="mailto:"+S.contactEmail+"?subject="+encodeURIComponent("["+data.type+"] Message from "+data.name)+"&body="+encodeURIComponent(body);
       return;
     }
