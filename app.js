@@ -48,19 +48,22 @@
 
   // ---- screens: one at a time, switched by the URL hash ----
   var screens = ["home","work","about","contact"];
+  function show(h){
+    screens.forEach(function(s){ $(s).classList.toggle("on", s === h); });
+    window.scrollTo(0,0);
+    if(h==="work"){ loadEmbeds(); revealCards(); }
+  }
+  var routed = false, wipeT = null;
   function route(){
     var h = (location.hash || "#home").slice(1);
     if(screens.indexOf(h) < 0) h = "home";
-    screens.forEach(function(s){ $(s).classList.toggle("on", s === h); });
-    window.scrollTo(0,0);
-    if(h==="work") loadEmbeds();
-    if(h==="work") revealCards();
-    if(routed && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
-      var wp=$("wipe"); wp.className=""; void wp.offsetWidth; wp.className="go"; setTimeout(function(){wp.className=""},800);
-    }
-    routed = true;
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!routed || calm){ routed = true; show(h); return; }
+    // swap the page only while the bars fully cover the screen
+    var wp=$("wipe"); wp.className=""; void wp.offsetWidth; wp.className="go";
+    clearTimeout(wipeT); wipeT = setTimeout(function(){ show(h); }, 330);
+    setTimeout(function(){ wp.className=""; }, 760);
   }
-  var routed = false;
   window.addEventListener("hashchange", route);
   route();
 
