@@ -393,3 +393,45 @@ footer{font-family:var(--hand2);font-size:15px;border-top:2px dashed rgba(255,14
 .gl-pct{text-align:right}
 @media(max-height:620px){.gl-meta{display:none}.gl-title{font-size:26px}}
 .gl-mat{width:min(66vw,34vh)}#loading{gap:2.6vh}
+
+
+/* ===== opening: pop-up artworks + exhibition cut-in ===== */
+#intro{background:radial-gradient(ellipse at 50% 45%,#2e2640 0%,#16111e 80%);overflow:hidden}
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}
+#introArts{position:absolute;inset:0;pointer-events:none}
+.ipop{position:absolute;opacity:0;padding:5px;background:#f4efe6;outline:1px solid rgba(216,192,138,.7);outline-offset:3px;box-shadow:0 14px 30px rgba(0,0,0,.6);animation:ipop 4s ease-in-out forwards}
+.ipop img{width:100%;height:auto;display:block}
+@keyframes ipop{0%{opacity:0;transform:translateY(18px) scale(.86) rotate(var(--rot))}14%{opacity:.95;transform:translateY(0) scale(1) rotate(var(--rot))}80%{opacity:.95;transform:translateY(-10px) scale(1.03) rotate(var(--rot))}100%{opacity:0;transform:translateY(-22px) scale(1.06) rotate(var(--rot))}}
+.i-center{position:relative;z-index:2}
+.i-title{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(46px,9vw,104px);line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.7);transform:none;color:#fff;letter-spacing:.01em}
+#intro p{font-family:var(--cap);font-size:13px;letter-spacing:.34em;color:var(--gold);margin-top:18px}
+.start{font-family:var(--cap);font-size:14px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);background:rgba(23,18,31,.6);border:1px solid var(--gold);border-radius:0;padding:15px 44px;box-shadow:none;transform:none;margin-top:38px;animation:glow 2.6s ease-in-out infinite}
+.start:hover{background:var(--gold);color:#17121f;transform:none;box-shadow:0 0 30px rgba(216,192,138,.5)}.start:focus-visible{outline:2px solid var(--gold);outline-offset:4px;background:rgba(23,18,31,.6);color:var(--gold)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(216,192,138,.35)}50%{box-shadow:0 0 0 14px rgba(216,192,138,0)}}
+#intro small{font-family:var(--serif);font-style:italic;font-size:15px;color:#8f84a3;letter-spacing:.06em;margin-top:16px}
+
+/* cut-in v2 (replaces slash/speed-line version) */
+#cutin{background:radial-gradient(ellipse at 50% 45%,#2e2640 0%,#120e19 80%)}
+#cutin.on{animation:ciOut .5s ease 2.35s forwards}
+.ct-spot{position:absolute;left:50%;top:44%;width:80vmin;height:80vmin;margin:-40vmin 0 0 -40vmin;background:radial-gradient(circle,rgba(255,236,190,.28),transparent 62%);opacity:0;animation:ctSpot 1.2s ease .1s forwards}
+@keyframes ctSpot{to{opacity:1}}
+.ct-l{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);animation:ctLine 1s cubic-bezier(.2,.8,.2,1) forwards}
+.ct-l.a{top:12%}.ct-l.b{bottom:12%;animation-delay:.12s}
+@keyframes ctLine{to{transform:scaleX(1)}}
+.ct-frame{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(1.25);padding:12px;background:linear-gradient(135deg,#e7d6a8,#b99a55 45%,#e9d9ab);box-shadow:0 30px 70px rgba(0,0,0,.7);opacity:0;animation:ctFrame 1.5s cubic-bezier(.2,.8,.2,1) .25s forwards}
+@keyframes ctFrame{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.ct-mat{background:#f4efe6;padding:16px;box-shadow:inset 0 3px 12px rgba(0,0,0,.25)}
+.ct-mat img{display:block;width:auto;height:auto;max-width:min(72vw,44vh);max-height:46vh;object-fit:contain;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.ct-txt{position:absolute;left:0;right:0;bottom:14%;text-align:center;opacity:0;animation:ctTxt .9s ease 1s forwards}
+@keyframes ctTxt{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ct-txt b{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(30px,6vw,56px);color:#fff;line-height:1.1}
+.ct-txt small{display:block;margin-top:8px;font-family:var(--cap);font-size:12px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+.ct-frame{width:max-content;max-width:92vw}
+
+/* cut-in layout: flex centered (no absolute offsets) */
+#cutin.on{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vh 16px}
+.ct-frame{position:relative;left:auto;top:auto;transform:scale(1.2);flex:none;width:auto;max-width:92vw}
+@keyframes ctFrame{to{opacity:1;transform:scale(1)}}
+.ct-txt{position:relative;left:auto;right:auto;bottom:auto;margin-top:3.2vh;flex:none}
+.ct-mat img{max-width:min(70vw,40vh);max-height:42vh}
+.ct-spot{top:44%}

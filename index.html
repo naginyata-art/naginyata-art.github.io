@@ -10,14 +10,15 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261128e">
+<link rel="stylesheet" href="style.css?v=20261128h">
 </head>
 <body class="lock">
 
 <div id="doodles" aria-hidden="true"></div>
 
 <div id="intro" role="dialog" aria-label="Opening">
-  <div>
+  <div id="introArts"></div>
+  <div class="i-center">
     <div class="i-title" id="iTitle"></div>
     <p id="iSub"></p>
     <button class="start" id="start" type="button">Start &#9654;</button>
@@ -93,13 +94,13 @@
   <div class="wrap">© <span id="year"></span> <span id="foot"></span>. All artwork rights reserved by the artist. <span class="heart">&#9825;</span></div>
 </footer>
 
-<div id="cutin" aria-hidden="true"><div class="ci-band b1"></div><div class="ci-band b2"></div><div class="ci-lines"></div><div class="ci-frame"><img id="ciImg" alt=""></div><div class="ci-txt"><b id="ciName"></b><small id="ciTitle"></small></div></div>
+<div id="cutin" aria-hidden="true"><div class="ct-spot"></div><i class="ct-l a"></i><i class="ct-l b"></i><div class="ct-frame"><div class="ct-mat"><img id="ciImg" alt=""></div></div><div class="ct-txt"><b id="ciName"></b><small id="ciTitle"></small></div></div>
 <div id="loading" aria-hidden="true"><div class="gl-grain"></div><div class="gl-frame"><div class="gl-mat"><img id="ldImg" alt=""></div></div><div class="gl-plaque"><div class="gl-ex" id="ldEx"></div><h3 class="gl-title" id="ldTitle"></h3><div class="gl-rule"></div><p class="gl-meta" id="ldMeta"></p><div class="gl-mini" id="ldMini"></div><div class="gl-prog"><div class="gl-line"><div class="gl-fill" id="ldFill"><span class="gl-dia"></span></div></div><div class="gl-pct"><b id="ldPct">0</b> / 100</div></div><div class="gl-now" id="ldCap"></div></div></div>
 <div id="lb"><button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous">&#8249;</button><div class="box" id="lbBox"></div><button class="lb-nav next" id="lbNext" type="button" aria-label="Next">&#8250;</button><button class="lb-x" id="lbX" type="button" aria-label="Close">&times;</button><div class="lb-count" id="lbCount"></div></div>
 
 <script>
 // data.js is edited from admin.html, so always fetch a fresh copy (new URL every minute).
-document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="app.js?v=20261128e"><\/script>');
+document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="app.js?v=20261128h"><\/script>');
 </script>
 </body>
 </html>

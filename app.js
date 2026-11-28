@@ -8,6 +8,31 @@
   $("iSub").textContent = S.introSub;
   var seen = false;
   try { seen = sessionStorage.getItem("seen") === "1"; } catch(e){}
+  function introPops(){
+    var pool=(S.artworks||[]).filter(function(w){return w.thumb||w.image});
+    if(!pool.length || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var box=$("introArts"), last=-1;
+    function spawn(){
+      if($("intro").classList.contains("off") || $("intro").style.display==="none"){ clearInterval(timer); return; }
+      var narrow = window.innerWidth < 720, x, y, tries = 0, inCenter;
+      do{
+        x = 1 + Math.random()*86; y = 2 + Math.random()*84; tries++;
+        inCenter = narrow ? (y>24 && y<70) : (x>10 && x<80 && y>14 && y<72);
+      } while(inCenter && tries<40);
+      if(inCenter) return;
+      var i; do{ i=Math.floor(Math.random()*pool.length); }while(i===last && pool.length>1); last=i;
+      var w=pool[i], size = narrow ? 62+Math.random()*44 : 80+Math.random()*60;
+      var el=document.createElement("div"); el.className="ipop";
+      el.style.cssText="left:"+x+"%;top:"+y+"%;width:"+size+"px;--rot:"+(Math.random()*16-8).toFixed(1)+"deg;animation-duration:"+(3200+Math.random()*1800)+"ms";
+      el.innerHTML='<img src="'+esc(w.thumb||w.image)+'" alt="">';
+      box.appendChild(el);
+      setTimeout(function(){ el.remove(); }, 5200);
+      while(box.children.length > 9) box.removeChild(box.firstChild);
+    }
+    var timer=setInterval(spawn, 520);
+    for(var k=0;k<4;k++) setTimeout(spawn, k*160);
+  }
+  if(!seen) introPops();
   function playCutIn(){
     var pool = (S.artworks||[]).filter(function(w){return w.image});
     if(!pool.length || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
@@ -15,7 +40,7 @@
     $("ciImg").src = w.image; $("ciName").textContent = S.name; $("ciTitle").textContent = w.title + (w.category ? " \u00B7 " + w.category : "");
     ci.className = ""; void ci.offsetWidth; ci.className = "on";
     var end = function(){ ci.className = ""; ci.onclick = null; };
-    ci.onclick = end; setTimeout(end, 2300);
+    ci.onclick = end; setTimeout(end, 2900);
   }
   function closeIntro(){
     playCutIn();
@@ -72,7 +97,7 @@
     $("ldMini").innerHTML=p.slice(1).map(function(w,i){return '<figure><img src="'+esc(w.thumb||w.image)+'" alt=""><figcaption>'+rom[i+1]+'. '+esc(w.title)+'</figcaption></figure>'}).join("");
     $("ldCap").innerHTML='NOW LOADING<span class="dots"><i>.</i><i>.</i><i>.</i></span>';
     ld.className=""; void ld.offsetWidth; ld.className="on";
-    var t0=Date.now(), DUR=1350, swapped=false;
+    var t0=Date.now(), DUR=2600, swapped=false;
     (function tick(){
       var k=Math.min(1,(Date.now()-t0)/DUR), v=Math.round(100*(1-Math.pow(1-k,2.2)));
       $("ldFill").style.width=v+"%"; $("ldPct").textContent=("00"+v).slice(-3);
