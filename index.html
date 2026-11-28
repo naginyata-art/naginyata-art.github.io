@@ -11,25 +11,27 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261128o">
+<link rel="stylesheet" href="style.css?v=20261128p">
 </head>
 <body class="lock">
 
 <div id="doodles" aria-hidden="true"></div>
 
 <div id="intro" role="dialog" aria-label="Opening">
+  <button class="langbtn intro-lang" type="button" data-lang aria-label="Language">日本語</button>
   <div id="introArts"></div>
   <div class="i-center">
     <div class="i-title" id="iTitle"></div>
     <p id="iSub"></p>
-    <button class="start" id="start" type="button">Start &#9654;</button>
-    <small>click to start</small>
+    <button class="start" id="start" type="button"><span data-i="start">Start</span> &#9654;</button>
+    <small data-i="clickStart">click to start</small>
   </div>
 </div>
 
 <header>
   <div class="wrap">
     <a class="logo" href="#home" id="logo"></a>
+    <button class="langbtn" type="button" data-lang aria-label="Language">日本語</button>
   </div>
 </header>
 
@@ -50,8 +52,8 @@
   <!-- 2. My work -->
   <section class="screen" id="work" aria-labelledby="hWork">
     <div class="wrap">
-      <a class="back" href="#home">&larr; Home</a>
-      <h2 id="hWork">My work</h2>
+      <a class="back" href="#home">&larr; <span data-i="home">Home</span></a>
+      <h2 id="hWork" data-i="myWork">My work</h2>
       <div class="filters" id="filters" role="group" aria-label="Filter works"></div>
       <div class="grid" id="grid"></div>
       <div class="embeds" id="embeds" hidden></div>
@@ -61,15 +63,15 @@
   <!-- 3. Work with me (form) -->
   <section class="screen" id="contact" aria-labelledby="hContact">
     <div class="wrap">
-      <a class="back" href="#home">&larr; Home</a>
-      <h2 id="hContact">Work with me</h2>
-      <p class="lead">Commissions, collaborations, or just a hello &mdash; tell me what you have in mind &#10024;</p>
+      <a class="back" href="#home">&larr; <span data-i="home">Home</span></a>
+      <h2 id="hContact" data-i="workWithMe">Work with me</h2>
+      <p class="lead" data-i="lead">Commissions, collaborations, or just a hello &mdash; tell me what you have in mind &#10024;</p>
       <div class="card contact-card">
         <form id="form" novalidate>
-          <div class="f"><label for="fn">NAME <i>*</i></label><input id="fn" autocomplete="name" required><div class="err" id="en"></div></div>
-          <div class="f"><label for="ft">TYPE OF REQUEST <i>*</i></label><select id="ft" required></select><div class="err" id="et"></div></div>
-          <div class="f"><label for="fm">MESSAGE <i>*</i></label><textarea id="fm" required></textarea><div class="err" id="em"></div></div>
-          <div><button class="btn send" type="submit" style="margin-top:0">Send message</button></div>
+          <div class="f"><label for="fn"><span data-i="fName">NAME</span> <i>*</i></label><input id="fn" autocomplete="name" required><div class="err" id="en"></div></div>
+          <div class="f"><label for="ft"><span data-i="fType">TYPE OF REQUEST</span> <i>*</i></label><select id="ft" required></select><div class="err" id="et"></div></div>
+          <div class="f"><label for="fm"><span data-i="fMsg">MESSAGE</span> <i>*</i></label><textarea id="fm" required></textarea><div class="err" id="em"></div></div>
+          <div><button class="btn send" type="submit" style="margin-top:0" data-i="send">Send message</button></div>
           <div class="note" id="note" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -79,8 +81,8 @@
   <!-- 4. About me -->
   <section class="screen" id="about" aria-labelledby="hAbout">
     <div class="wrap">
-      <a class="back" href="#home">&larr; Home</a>
-      <h2 id="hAbout">About me</h2>
+      <a class="back" href="#home">&larr; <span data-i="home">Home</span></a>
+      <h2 id="hAbout" data-i="aboutMe">About me</h2>
       <div class="card about">
         <div id="aboutText"></div>
         <div class="avatar big" id="avatar"></div>
@@ -92,16 +94,16 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> <span id="foot"></span>. All artwork rights reserved by the artist. <span class="heart">&#9825;</span></div>
+  <div class="wrap">© <span id="year"></span> <span id="foot"></span>. <span data-i="rights">All artwork rights reserved by the artist.</span> <span class="heart">&#9825;</span></div>
 </footer>
 
 <div id="cutin" aria-hidden="true"><div class="ct-spot"></div><i class="ct-l a"></i><i class="ct-l b"></i><div class="ct-frame"><div class="ct-mat"><img id="ciImg" alt=""></div></div><div class="ct-txt"><b id="ciName"></b><small id="ciTitle"></small></div></div>
 <div id="loading" aria-hidden="true"><div class="gl-grain"></div><div class="gl-frame"><div class="gl-mat"><img id="ldImg" alt=""></div></div><div class="gl-plaque"><div class="gl-ex" id="ldEx"></div><h3 class="gl-title" id="ldTitle"></h3><div class="gl-rule"></div><p class="gl-meta" id="ldMeta"></p><div class="gl-mini" id="ldMini"></div><div class="gl-prog"><div class="gl-line"><div class="gl-fill" id="ldFill"><span class="gl-dia"></span></div></div><div class="gl-pct"><b id="ldPct">0</b> / 100</div></div><div class="gl-now" id="ldCap"></div></div></div>
-<div id="lb"><button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous">&#8249;</button><div class="box" id="lbBox"></div><button class="lb-nav next" id="lbNext" type="button" aria-label="Next">&#8250;</button><button class="lb-x" id="lbX" type="button" aria-label="Close">&times;</button><div class="lb-count" id="lbCount"></div></div>
+<div id="lb"><button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous" data-ia="prev">&#8249;</button><div class="box" id="lbBox"></div><button class="lb-nav next" id="lbNext" type="button" aria-label="Next" data-ia="next">&#8250;</button><button class="lb-x" id="lbX" type="button" aria-label="Close" data-ia="close">&times;</button><div class="lb-count" id="lbCount"></div></div>
 
 <script>
 // data.js is edited from admin.html, so always fetch a fresh copy (new URL every minute).
-document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="app.js?v=20261128o"><\/script>');
+document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="app.js?v=20261128p"><\/script>');
 </script>
 </body>
 </html>

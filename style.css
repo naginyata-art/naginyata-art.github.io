@@ -443,3 +443,10 @@ footer{font-family:var(--hand2);font-size:15px;border-top:2px dashed rgba(255,14
 .ct-mat{line-height:0}
 .ct-mat img{max-width:min(80vw,64vh);max-height:44vh;object-fit:contain}
 @media(max-width:720px){.gl-mat img{max-width:76vw;max-height:36vh}}
+
+
+/* language button */
+header .wrap{justify-content:space-between}
+.langbtn{font-family:var(--hand);font-size:14px;letter-spacing:.06em;color:var(--gold);background:rgba(23,18,31,.6);border:1px solid var(--gold);border-radius:99px;padding:6px 16px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.langbtn:hover,.langbtn:focus-visible{background:var(--gold);color:#17121f;transform:scale(1.06);outline:none}
+.intro-lang{position:absolute;top:18px;right:18px;z-index:5}

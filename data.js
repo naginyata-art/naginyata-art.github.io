@@ -78,6 +78,24 @@ window.SITE = {
     instagramPosts: []   // e.g. "https://www.instagram.com/p/XXXXXXXX/"
   },
 
+  // Japanese version of the texts above (shown when the visitor taps the language button).
+  // Anything missing here falls back to the English text. Keep it in step with the English text above.
+  ja: {
+    role: "イラストレーター / アーティスト",
+    introSub: "デジタルアート ・ アナログ ・ その他の作品",
+    slogan: "わたしの作品を見てね",
+    smallText: "Naginyataによるデジタル／アナログのイラストです。",
+    about: [
+      "こんにちは、Naginyataです。",
+      "デジタルアーティスト／イラストレーターとして、5年以上この業界で活動しています。",
+      "キャラクターデザイン、ゲームアートやスプライト、プロモーション用イラスト、インディープロジェクトなど、さまざまな案件に携わってきました。",
+      "アナログでも制作していて、複数のブランドからの画材レビューや、自分で選んだ製品のレビューも行っています。",
+      "メール: naginyata.draws@gmail.com"
+    ],
+    categories: { "Digital Art": "デジタルアート", "Traditional": "アナログ", "Other": "その他" },
+    contactTypes: { "Commission": "制作のご依頼", "Collaboration": "コラボ", "Question": "ご質問", "Other": "その他" }
+  },
+
   // Options in the "Type of request" dropdown
   contactTypes: ["Commission", "Collaboration", "Question", "Other"],
 

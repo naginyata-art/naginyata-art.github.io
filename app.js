@@ -1,6 +1,35 @@
 (function(){
   var S = window.SITE;
   var $ = function(id){return document.getElementById(id)};
+
+  // ---- language: English by default, Japanese on request (the choice is remembered) ----
+  var LANG = "en"; try{ if(localStorage.getItem("lang")==="ja") LANG = "ja"; }catch(e){}
+  var UI = {
+    en:{start:"Start",clickStart:"click to start",home:"Home",myWork:"My work",aboutMe:"About me",workWithMe:"Work with me",
+      lead:"Commissions, collaborations, or just a hello \u2014 tell me what you have in mind \u2728",
+      fName:"NAME",fType:"TYPE OF REQUEST",fMsg:"MESSAGE",send:"Send message",select:"Select...",all:"All",
+      rights:"All artwork rights reserved by the artist.",soon:"coming soon",empty:"No works in this category yet.",hi:"hi!",
+      prev:"Previous",next:"Next",close:"Close",
+      eName:"Please enter your name.",eType:"Please choose a type of request.",eMsg:"Please write your message.",
+      check:"Please check the highlighted fields.",
+      noEndpoint:"This form isn't connected yet. Opening your mail app so you can send it from there (your own address is added automatically). If nothing opens, please DM on X instead.",
+      sending:"Sending...",thanks:"Thank you! Your message has been sent.",fail:"Sorry, something went wrong. Please try again or DM on X.",
+      tipHome:"Entrance",tipWork:"The Gallery",tipAbout:"The Artist",tipContact:"Commissions",langBtn:"\u65E5\u672C\u8A9E"},
+    ja:{start:"\u30B9\u30BF\u30FC\u30C8",clickStart:"\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u958B\u59CB",home:"\u30DB\u30FC\u30E0",myWork:"\u4F5C\u54C1",aboutMe:"\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB",workWithMe:"\u3054\u4F9D\u983C",
+      lead:"\u30A4\u30E9\u30B9\u30C8\u306E\u3054\u4F9D\u983C\u3001\u30B3\u30E9\u30DC\u3001\u3084\u3055\u3057\u3044\u3054\u6328\u62F6\u3082\u6B53\u8FCE\u3067\u3059\u3002\u4F55\u3067\u3082\u6C17\u8EFD\u306B\u3069\u3046\u305E \u2728",
+      fName:"\u304A\u540D\u524D",fType:"\u3054\u4F9D\u983C\u306E\u7A2E\u985E",fMsg:"\u30E1\u30C3\u30BB\u30FC\u30B8",send:"\u9001\u4FE1\u3059\u308B",select:"\u9078\u629E\u3057\u3066\u304F\u3060\u3055\u3044\u2026",all:"\u3059\u3079\u3066",
+      rights:"\u4F5C\u54C1\u306E\u8457\u4F5C\u6A29\u306F\u3059\u3079\u3066\u4F5C\u8005\u306B\u5E30\u5C5E\u3057\u307E\u3059\u3002",soon:"\u8FD1\u65E5\u516C\u958B",empty:"\u3053\u306E\u30AB\u30C6\u30B4\u30EA\u306E\u4F5C\u54C1\u306F\u307E\u3060\u3042\u308A\u307E\u305B\u3093\u3002",hi:"\u3084\u3042\uFF01",
+      prev:"\u524D\u3078",next:"\u6B21\u3078",close:"\u9589\u3058\u308B",
+      eName:"\u304A\u540D\u524D\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",eType:"\u3054\u4F9D\u983C\u306E\u7A2E\u985E\u3092\u9078\u3093\u3067\u304F\u3060\u3055\u3044\u3002",eMsg:"\u30E1\u30C3\u30BB\u30FC\u30B8\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+      check:"\u8D64\u3044\u8868\u793A\u306E\u9805\u76EE\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+      noEndpoint:"\u3053\u306E\u30D5\u30A9\u30FC\u30E0\u306F\u307E\u3060\u9001\u4FE1\u5148\u306B\u3064\u306A\u304C\u3063\u3066\u3044\u307E\u305B\u3093\u3002\u30E1\u30FC\u30EB\u30A2\u30D7\u30EA\u3092\u958B\u304D\u307E\u3059\u306E\u3067\u3001\u305D\u3053\u304B\u3089\u9001\u4FE1\u3057\u3066\u304F\u3060\u3055\u3044\uFF08\u3042\u306A\u305F\u306E\u30A2\u30C9\u30EC\u30B9\u306F\u81EA\u52D5\u3067\u5165\u308A\u307E\u3059\uFF09\u3002\u958B\u304B\u306A\u3044\u5834\u5408\u306F\u3001X\u306EDM\u3067\u304A\u9023\u7D61\u304F\u3060\u3055\u3044\u3002",
+      sending:"\u9001\u4FE1\u4E2D\u2026",thanks:"\u3042\u308A\u304C\u3068\u3046\u3054\u3056\u3044\u307E\u3059\uFF01\u30E1\u30C3\u30BB\u30FC\u30B8\u3092\u9001\u4FE1\u3057\u307E\u3057\u305F\u3002",fail:"\u7533\u3057\u8A33\u3042\u308A\u307E\u305B\u3093\u3001\u9001\u4FE1\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u3044\u305F\u3060\u304F\u304B\u3001X\u306EDM\u3067\u304A\u9023\u7D61\u304F\u3060\u3055\u3044\u3002",
+      tipHome:"\u5165\u53E3",tipWork:"\u30AE\u30E3\u30E9\u30EA\u30FC",tipAbout:"\u4F5C\u8005\u306B\u3064\u3044\u3066",tipContact:"\u3054\u4F9D\u983C",langBtn:"EN"}
+  };
+  function t(k){ return (UI[LANG] && UI[LANG][k]) || UI.en[k] || k; }
+  function J(f){ return (LANG==="ja" && S.ja && S.ja[f]!=null) ? S.ja[f] : S[f]; }
+  function catName(c){ return (LANG==="ja" && S.ja && S.ja.categories && S.ja.categories[c]) || c; }
+  function typeName(c){ return (LANG==="ja" && S.ja && S.ja.contactTypes && S.ja.contactTypes[c]) || c; }
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
   // Placeholder names ("Untitled 01") are never shown: use "Plate NN" until a real title is set.
@@ -29,7 +58,6 @@
 
   // ---- opening (Start screen) ----
   $("iTitle").textContent = S.name + " portfolio";
-  $("iSub").textContent = S.introSub;
   var seen = false;
   try { seen = sessionStorage.getItem("seen") === "1"; } catch(e){}
   // The opening always leads to the home screen, even if the URL points at another page.
@@ -84,7 +112,7 @@
     if(!pool.length || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     var rdy = pool.filter(function(x){return ready[x.image]}); if(rdy.length) pool = rdy;
     var w = pool[Math.floor(Math.random()*pool.length)], ci = $("cutin");
-    $("ciImg").src = (ready[w.image] || !w.thumb) ? w.image : w.thumb; if(!ready[w.image]) warm(w, function(){ $("ciImg").src = w.image; }); $("ciName").textContent = S.name; $("ciTitle").textContent = nameOf(w) + (w.category ? " \u00B7 " + w.category : "");
+    $("ciImg").src = (ready[w.image] || !w.thumb) ? w.image : w.thumb; if(!ready[w.image]) warm(w, function(){ $("ciImg").src = w.image; }); $("ciName").textContent = S.name; $("ciTitle").textContent = nameOf(w) + (w.category ? " \u00B7 " + catName(w.category) : "");
     ci.className = ""; void ci.offsetWidth; ci.className = "on";
     var end = function(){ ci.className = ""; ci.onclick = null; };
     ci.onclick = end; setTimeout(end, 2900);
@@ -119,6 +147,28 @@
     if(needIG) addScript("https://www.instagram.com/embed.js");
   }
 
+  // ---- apply language to everything on the page ----
+  function applyLang(){
+    document.documentElement.lang = LANG;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i]"), function(el){ el.textContent = t(el.getAttribute("data-i")); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ia]"), function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-ia"))); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function(el){ el.textContent = t("langBtn"); el.setAttribute("lang", LANG==="ja" ? "en" : "ja"); });
+    $("slogan").textContent = J("slogan");
+    $("small").textContent = J("smallText");
+    $("iSub").textContent = J("introSub");
+    document.title = S.name + " | " + J("role");
+    renderMenu(); renderAbout(); renderFilters(); renderWork(); renderTypes();
+    $("note").textContent = ""; Array.prototype.forEach.call(document.querySelectorAll(".err"), function(e){ e.textContent = ""; });
+    if($("lb").classList.contains("on")) showLB(lbIdx);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function(b){
+    b.addEventListener("click", function(){
+      LANG = (LANG==="ja") ? "en" : "ja";
+      try{ localStorage.setItem("lang", LANG); }catch(e){}
+      applyLang();
+    });
+  });
+
   // ---- screens: one at a time, switched by the URL hash ----
   var screens = ["home","work","about","contact"];
   function show(h){
@@ -127,7 +177,7 @@
     if(h==="work"){ loadEmbeds(); revealCards(); }
   }
   var routed = false, loadT = null, busy = false;
-  var tips = {home:"Entrance", work:"The Gallery", about:"The Artist", contact:"Commissions"};
+  function tip(h){ return t({home:"tipHome",work:"tipWork",about:"tipAbout",contact:"tipContact"}[h]); }
   function pick(n){
     var pool=(S.artworks||[]).filter(function(w){return w.image && ready[w.image]}), out=[];
     if(pool.length < n) pool=(S.artworks||[]).filter(function(w){return w.image});
@@ -140,9 +190,9 @@
     busy = true;
     var rom=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
     if(ready[p[0].image] || !p[0].thumb){ $("ldImg").src=p[0].image; } else { $("ldImg").src=p[0].thumb; warm(p[0], (function(w){ return function(){ if($("loading").className==="on") $("ldImg").src=w.image; }; })(p[0])); }
-    $("ldEx").textContent=(tips[h]||"");
+    $("ldEx").textContent=tip(h);
     $("ldTitle").textContent=nameOf(p[0]);
-    $("ldMeta").innerHTML=esc(S.name)+(p[0].year?", "+esc(p[0].year):"")+"<br>"+esc(p[0].category||"Illustration");
+    $("ldMeta").innerHTML=esc(S.name)+(p[0].year?", "+esc(p[0].year):"")+"<br>"+esc(catName(p[0].category||"Illustration"));
     $("ldMini").innerHTML=p.slice(1).map(function(w,i){return '<figure><img src="'+esc(w.thumb||w.image)+'" alt=""><figcaption>'+rom[i+1]+'. '+esc(nameOf(w))+'</figcaption></figure>'}).join("");
     $("ldCap").innerHTML='NOW LOADING<span class="dots"><i>.</i><i>.</i><i>.</i></span>';
     ld.className=""; void ld.offsetWidth; ld.className="on";
@@ -168,14 +218,15 @@
 
   // ---- static text ----
   $("logo").textContent = S.name.toUpperCase();
-  $("slogan").textContent = S.slogan;
-  $("small").textContent = S.smallText;
+
   $("foot").textContent = S.name;
   $("year").textContent = new Date().getFullYear();
 
-  var menu = [["My work","#work","\u{1F3A8}"],["About me","#about","\u{1F338}"],["Work with me","#contact","\u{1F48C}"]];
-  $("menu").innerHTML = menu.map(function(m,i){return '<a class="m'+i+'" href="'+m[1]+'"><b class="ico">'+m[2]+'</b>'+esc(m[0])+'<span>→</span></a>'}).join("");
-  if(S.avatar) $("mascot").innerHTML = '<img src="'+esc(S.avatar)+'" alt=""><i>hi!</i>';
+  function renderMenu(){
+    var menu = [[t("myWork"),"#work","\u{1F3A8}"],[t("aboutMe"),"#about","\u{1F338}"],[t("workWithMe"),"#contact","\u{1F48C}"]];
+    $("menu").innerHTML = menu.map(function(m,i){return '<a class="m'+i+'" href="'+m[1]+'"><b class="ico">'+m[2]+'</b>'+esc(m[0])+'<span>→</span></a>'}).join("");
+    if(S.avatar) $("mascot").innerHTML = '<img src="'+esc(S.avatar)+'" alt=""><i>'+esc(t("hi"))+'</i>';
+  }
 
   // ---- playful extras: floating doodles + click sparkles ----
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -195,14 +246,16 @@
   });
 
   // ---- about ----
-  $("aboutText").innerHTML = S.about.map(function(p){return "<p>"+esc(p)+"</p>"}).join("");
-  if(S.avatar) $("avatar").innerHTML = '<img src="'+esc(S.avatar)+'" alt="'+esc(S.name)+'">';
-  $("aLinks").innerHTML = S.links.map(function(l){
-    if(l.url){
-      return '<a class="lbox" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'<small>'+esc(l.handle||'')+'</small></a>';
-    }
-    return '<div class="lbox off">'+esc(l.label)+'<small>coming soon</small></div>';
-  }).join("");
+  function renderAbout(){
+    $("aboutText").innerHTML = J("about").map(function(p){return "<p>"+esc(p)+"</p>"}).join("");
+    if(S.avatar) $("avatar").innerHTML = '<img src="'+esc(S.avatar)+'" alt="'+esc(S.name)+'">';
+    $("aLinks").innerHTML = S.links.map(function(l){
+      if(l.url){
+        return '<a class="lbox" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'<small>'+esc(l.handle||'')+'</small></a>';
+      }
+      return '<div class="lbox off">'+esc(l.label)+'<small>'+esc(t("soon"))+'</small></div>';
+    }).join("");
+  }
 
   // ---- My work gallery ----
   var lastFocus = null;
@@ -211,14 +264,14 @@
     var small = a.thumb || a.image; // small image for the grid, full image for the lightbox
     var th = small ? '<img loading="lazy" decoding="async" src="'+esc(small)+'" alt="'+esc(label)+'">' : '<div class="ph">'+esc(nameOf(a))+'</div>';
     var tag = a.sample ? '<span class="tag">SAMPLE</span>' : '';
-    return '<div class="art" tabindex="0" role="button" aria-label="'+esc(label)+'" data-i="'+i+'"><div class="thumb">'+th+'</div>'+tag+'<div class="cap">'+esc(nameOf(a))+(a.category?' · '+esc(a.category):'')+'</div></div>';
+    return '<div class="art" tabindex="0" role="button" aria-label="'+esc(label)+'" data-i="'+i+'"><div class="thumb">'+th+'</div>'+tag+'<div class="cap">'+esc(nameOf(a))+(a.category?' · '+esc(catName(a.category)):'')+'</div></div>';
   }
   var lbList = [], lbIdx = 0;
   function showLB(i){
     lbIdx = (i + lbList.length) % lbList.length;
     var a = lbList[lbIdx];
     $("lbBox").innerHTML = (a.image?'<img class="lb-img" src="'+esc(a.image)+'" alt="'+esc(a.alt||nameOf(a))+'">':'<div class="ph"></div>')
-      + '<p>'+esc(nameOf(a))+(a.category?' \u00B7 '+esc(a.category):'')+(a.year?' \u00B7 '+esc(a.year):'')+'</p>';
+      + '<p>'+esc(nameOf(a))+(a.category?' \u00B7 '+esc(catName(a.category)):'')+(a.year?' \u00B7 '+esc(a.year):'')+'</p>';
     $("lbCount").textContent = (lbIdx+1) + " / " + lbList.length;
     var multi = lbList.length > 1; $("lbPrev").style.display = $("lbNext").style.display = multi ? "" : "none";
     $("lb").style.setProperty("--bg", a.image ? "url('"+a.image+"')" : "none");
@@ -237,12 +290,12 @@
   function renderFilters(){
     var cats = S.categories.concat(["All"]);
     $("filters").innerHTML = cats.map(function(c){
-      return '<button type="button" class="chip'+(c===current?' on':'')+'" aria-pressed="'+(c===current)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';
+      return '<button type="button" class="chip'+(c===current?' on':'')+'" aria-pressed="'+(c===current)+'" data-c="'+esc(c)+'">'+esc(c==="All"?t("all"):catName(c))+'</button>';
     }).join("");
   }
   function renderWork(){
     var list = visible();
-    $("grid").innerHTML = list.length ? list.map(card).join("") : '<p class="empty">No works in this category yet.</p>';
+    $("grid").innerHTML = list.length ? list.map(card).join("") : '<p class="empty">'+esc(t("empty"))+'</p>';
     revealCards();
   }
   $("filters").addEventListener("click",function(e){
@@ -298,13 +351,17 @@
   renderFilters(); renderWork();
 
   // ---- contact ----
-  $("ft").innerHTML = '<option value="">Select...</option>' + (S.contactTypes||["Other"]).map(function(t){return '<option>'+esc(t)+'</option>'}).join("");
-  var fields = [["fn","en","Please enter your name."],["ft","et","Please choose a type of request."],["fm","em","Please write your message."]];
+  function renderTypes(){
+    var cur = $("ft").value;
+    $("ft").innerHTML = '<option value="">'+esc(t("select"))+'</option>' + (S.contactTypes||["Other"]).map(function(c){return '<option value="'+esc(c)+'">'+esc(typeName(c))+'</option>'}).join("");
+    $("ft").value = cur;
+  }
+  var fields = [["fn","en","eName"],["ft","et","eType"],["fm","em","eMsg"]];
   function validate(){
     var ok = true, first = null;
     fields.forEach(function(f){
       var el=$(f[0]), bad = !el.value.trim() || (el.type==="email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
-      $(f[1]).textContent = bad ? f[2] : "";
+      $(f[1]).textContent = bad ? t(f[2]) : "";
       el.setAttribute("aria-invalid", bad ? "true" : "false");
       if(bad){ ok=false; if(!first) first=el; }
     });
@@ -315,18 +372,19 @@
   $("form").addEventListener("submit",function(e){
     e.preventDefault();
     var note=$("note");
-    if(!validate()){ note.textContent="Please check the highlighted fields."; return; }
+    if(!validate()){ note.textContent=t("check"); return; }
     var data={name:$("fn").value.trim(),type:$("ft").value,message:$("fm").value.trim()};
     if(!S.contactEndpoint){
       // Not connected to a sending service yet: be honest, open the visitor's mail app instead.
-      note.textContent="This form isn't connected yet. Opening your mail app so you can send it from there (your own address is added automatically). If nothing opens, please DM on X instead.";
+      note.textContent=t("noEndpoint");
       var body=data.message+"\n\n— "+data.name;
       location.href="mailto:"+S.contactEmail+"?subject="+encodeURIComponent("["+data.type+"] Message from "+data.name)+"&body="+encodeURIComponent(body);
       return;
     }
-    note.textContent="Sending...";
+    note.textContent=t("sending");
     fetch(S.contactEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
-      .then(function(r){if(!r.ok)throw 0;note.textContent="Thank you! Your message has been sent.";$("form").reset()})
-      .catch(function(){note.textContent="Sorry, something went wrong. Please try again or DM on X."});
+      .then(function(r){if(!r.ok)throw 0;note.textContent=t("thanks");$("form").reset()})
+      .catch(function(){note.textContent=t("fail")});
   });
+  applyLang();
 })();
