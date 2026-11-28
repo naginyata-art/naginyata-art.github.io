@@ -83,8 +83,8 @@ window.SITE = {
   ja: {
     role: "イラストレーター / アーティスト",
     introSub: "デジタルアート ・ アナログ ・ その他の作品",
-    slogan: "わたしの作品を見てね",
-    smallText: "Naginyataによるデジタル／アナログのイラストです。",
+    slogan: "わたしの作品を\u200b見てね",
+    smallText: "Naginyataによる\u200bデジタル／アナログの\u200bイラストです。",
     about: [
       "こんにちは、Naginyataです。",
       "デジタルアーティスト／イラストレーターとして、5年以上この業界で活動しています。",

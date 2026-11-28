@@ -450,3 +450,41 @@ header .wrap{justify-content:space-between}
 .langbtn{font-family:var(--hand);font-size:14px;letter-spacing:.06em;color:var(--gold);background:rgba(23,18,31,.6);border:1px solid var(--gold);border-radius:99px;padding:6px 16px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .langbtn:hover,.langbtn:focus-visible{background:var(--gold);color:#17121f;transform:scale(1.06);outline:none}
 .intro-lang{position:absolute;top:18px;right:18px;z-index:5}
+
+
+/* ===== Japanese typography (applies only when the page language is ja) ===== */
+html[lang="ja"]{--hand:"Dela Gothic One","Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif;--hand2:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--cap:"Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif}
+html[lang="ja"] body{font-family:"Zen Maru Gothic","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.85;line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
+html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3,html[lang="ja"] .lead,html[lang="ja"] .gl-title{text-wrap:balance}
+html[lang="ja"] .slogan h1{font-size:clamp(32px,5.6vw,58px);line-height:1.3;letter-spacing:.03em;text-shadow:3px 3px 0 var(--red),6px 6px 0 rgba(255,143,184,.45)}
+html[lang="ja"] .slogan p{font-size:17px;line-height:1.9;max-width:22em}
+html[lang="ja"] .screen h2{font-size:clamp(26px,4.4vw,34px);letter-spacing:.06em;line-height:1.4;text-shadow:2px 2px 0 var(--red)}
+html[lang="ja"] .menu a{font-size:18px;letter-spacing:.08em}
+html[lang="ja"] .chip,html[lang="ja"] .btn.send,html[lang="ja"] .langbtn,html[lang="ja"] .back{letter-spacing:.08em}
+html[lang="ja"] .chip{font-size:15px}
+html[lang="ja"] .start{text-transform:none;letter-spacing:.3em;font-size:15px}
+html[lang="ja"] #intro p{letter-spacing:.18em;font-size:14px;font-weight:500}
+html[lang="ja"] #intro small{font-style:normal;letter-spacing:.12em}
+html[lang="ja"] label{font-family:var(--hand2);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:none}
+html[lang="ja"] .lead{font-size:18px;line-height:1.9}
+html[lang="ja"] .about p{font-size:17px;line-height:2}
+html[lang="ja"] .about p:first-child{font-size:22px;line-height:1.6;letter-spacing:.04em}
+html[lang="ja"] .note,html[lang="ja"] .err{line-height:1.8}
+html[lang="ja"] .art .cap{letter-spacing:.04em}
+html[lang="ja"] .gl-title,html[lang="ja"] .ct-txt b,html[lang="ja"] #lb p{font-style:normal;font-weight:700;letter-spacing:.06em}
+html[lang="ja"] .gl-ex,html[lang="ja"] .gl-pct,html[lang="ja"] .gl-now,html[lang="ja"] .ct-txt small{letter-spacing:.2em;text-transform:none}
+html[lang="ja"] .gl-meta{font-size:16px}
+html[lang="ja"] footer{font-size:14px;letter-spacing:.04em}
+
+
+/* gallery cards: always visible (fixes a card that stayed invisible on iPhone Safari) */
+.grid{perspective:none}
+.art,.art.in{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--r,0deg));animation:cardIn .55s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--n,0) * 70ms)}
+.art:hover,.art:focus-visible,.art.in:hover,.art.in:focus-visible{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.06) translateY(-6px);animation:none}
+@keyframes cardIn{from{opacity:0;transform:translateY(36px) scale(.92)}}
+.art .thumb::after{mix-blend-mode:normal;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 55%)}
+@media(hover:none){.art .thumb::after{display:none}}
+/* caption flows under the picture so two-line captions never cover it */
+.art{padding:10px 10px 12px}
+.art .cap{position:static;left:auto;right:auto;bottom:auto;padding:10px 2px 0;line-height:1.35;word-break:auto-phrase}
+@media(prefers-reduced-motion:reduce){.art,.art.in{animation:none}}
