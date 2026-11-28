@@ -16,7 +16,7 @@
     im.src = w.image;
   }
   function warmAll(){
-    var q = (S.artworks||[]).filter(function(w){return w.image}).sort(function(){return Math.random()-.5}), run = 0;
+    var q = (S.artworks||[]).filter(function(w){return w.image}).sort(function(){return Math.random()-.5}).slice(0,14), run = 0; // cap: a big gallery must not download everything in the background
     (function next(){
       if(!q.length) return;
       if(run >= 2){ setTimeout(next, 250); return; }
