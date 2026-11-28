@@ -207,38 +207,122 @@
 
   // ----- edit works -----
   function vWorks() {
-    var W = clone(S.artworks), cats = S.categories || [];
-    app.innerHTML = backBtn() + "<h1>Edit works</h1><p class=\"muted\">The order here is the order on your site (top = first). Nothing changes until you press Save.</p>" +
-      '<div class="card" id="list"></div><button class="btn" id="save" type="button">Save changes</button><div class="msg" id="msg" role="status"></div>';
+    var W = clone(S.artworks).map(function (a, i) { a._k = i; return a; }), cats = S.categories || [];
+    function isBlank(t) { return !t || /^untitled/i.test(String(t).trim()); }
+    function byK(k) { return W.filter(function (a) { return a._k === +k; })[0]; }
+    app.innerHTML = backBtn() + "<h1>Edit works</h1>" +
+      '<p class="muted">Give each work a title, drag the <b>&#8942;&#8942;</b> handle to reorder (top = first on your site), or tick several to change them together. Nothing changes until you press Save.</p>' +
+      '<div class="prog" id="prog"></div>' +
+      '<div class="pick"><span class="muted">Select:</span><button class="sm" data-sel="all" type="button">All</button><button class="sm" data-sel="none" type="button">None</button><button class="sm" data-sel="blank" type="button">Untitled only</button>' +
+      cats.map(function (c) { return '<button class="sm" data-selc="' + esc(c) + '" type="button">' + esc(c) + "</button>"; }).join("") + "</div>" +
+      '<div class="card" id="list"></div>' +
+      '<div class="bulk" id="bulk" hidden><b id="bn"></b><select id="bc" aria-label="Move to category"><option value="">Move to category&hellip;</option>' +
+      cats.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("") + '</select><button class="sm" id="bapply" type="button">Apply</button>' +
+      '<button class="sm" id="btop" type="button">To top</button><button class="sm" id="bbot" type="button">To bottom</button>' +
+      '<button class="sm del" id="bdel" type="button">Delete</button><button class="sm" id="bclr" type="button">Clear</button></div>' +
+      '<button class="btn" id="save" type="button">Save changes</button><div class="msg" id="msg" role="status"></div>';
     bindBack();
+    function progress() {
+      var live = W.filter(function (a) { return !a._del; }), done = live.filter(function (a) { return !isBlank(a.title); }).length;
+      $("prog").innerHTML = '<span class="bar"><i style="width:' + (live.length ? Math.round(100 * done / live.length) : 0) + '%"></i></span><span>' + done + " of " + live.length + " works have a title</span>";
+      var n = W.filter(function (a) { return a._sel; }).length;
+      $("bulk").hidden = !n; $("bn").textContent = n + " selected";
+    }
     function render() {
       $("list").innerHTML = W.map(function (a, i) {
         var opts = cats.map(function (c) { return "<option" + (c === a.category ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("");
-        return '<div class="row' + (a._del ? " gone" : "") + '"><img src="' + esc(a.thumb || a.image || "") + '" alt="" loading="lazy">' +
-          '<div class="t"><input type="text" data-t="' + i + '" value="' + esc(a.title) + '" aria-label="Title"></div>' +
-          '<div class="c"><select data-c="' + i + '" aria-label="Category">' + opts + "</select></div>" +
-          '<div class="acts"><button class="sm" data-up="' + i + '" type="button"' + (i === 0 ? " disabled" : "") + ' aria-label="Move up">&uarr;</button>' +
-          '<button class="sm" data-dn="' + i + '" type="button"' + (i === W.length - 1 ? " disabled" : "") + ' aria-label="Move down">&darr;</button>' +
-          '<button class="sm del" data-d="' + i + '" type="button">' + (a._del ? "Undo" : "Delete") + "</button></div></div>";
+        return '<div class="wrow' + (a._del ? " gone" : "") + (a._sel ? " sel" : "") + (isBlank(a.title) ? " need" : "") + '" data-k="' + a._k + '">' +
+          '<button class="grip" type="button" aria-label="Drag to reorder">&#8942;&#8942;</button>' +
+          '<label class="chk"><input type="checkbox" data-s="' + a._k + '"' + (a._sel ? " checked" : "") + ' aria-label="Select"></label>' +
+          '<img src="' + esc(a.thumb || a.image || "") + '" alt="" loading="lazy">' +
+          '<div class="t"><span class="no">Plate ' + ("0" + (i + 1)).slice(-2) + '</span><input class="ttl" type="text" data-t="' + a._k + '" placeholder="Add a title&hellip;" value="' + esc(isBlank(a.title) ? "" : a.title) + '" aria-label="Title"></div>' +
+          '<div class="c"><select data-c="' + a._k + '" aria-label="Category">' + opts + "</select></div>" +
+          '<div class="acts"><button class="sm" data-up="' + a._k + '" type="button"' + (i === 0 ? " disabled" : "") + ' aria-label="Move up">&uarr;</button>' +
+          '<button class="sm" data-dn="' + a._k + '" type="button"' + (i === W.length - 1 ? " disabled" : "") + ' aria-label="Move down">&darr;</button>' +
+          '<button class="sm del" data-d="' + a._k + '" type="button">' + (a._del ? "Undo" : "Delete") + "</button></div></div>";
       }).join("") || '<p class="muted">No works yet.</p>';
+      progress();
     }
     render();
-    $("list").oninput = function (e) { var i = e.target.getAttribute("data-t"); if (i != null) W[+i].title = e.target.value; };
-    $("list").onchange = function (e) { var i = e.target.getAttribute("data-c"); if (i != null) W[+i].category = e.target.value; };
-    $("list").onclick = function (e) {
-      var t = e.target, up = t.getAttribute("data-up"), dn = t.getAttribute("data-dn"), d = t.getAttribute("data-d"), i;
-      if (up != null) { i = +up; if (i > 0) { var x = W[i]; W[i] = W[i - 1]; W[i - 1] = x; render(); } }
-      else if (dn != null) { i = +dn; if (i < W.length - 1) { var y = W[i]; W[i] = W[i + 1]; W[i + 1] = y; render(); } }
-      else if (d != null) { W[+d]._del = !W[+d]._del; render(); }
+    var list = $("list");
+    list.oninput = function (e) {
+      var k = e.target.getAttribute("data-t"); if (k == null) return;
+      var a = byK(k); a.title = e.target.value;
+      e.target.closest(".wrow").classList.toggle("need", isBlank(a.title)); progress();
     };
+    list.onchange = function (e) {
+      var k = e.target.getAttribute("data-c"), s = e.target.getAttribute("data-s");
+      if (k != null) byK(k).category = e.target.value;
+      if (s != null) { byK(s)._sel = e.target.checked; e.target.closest(".wrow").classList.toggle("sel", e.target.checked); progress(); }
+    };
+    function swap(i, j) { var x = W[i]; W[i] = W[j]; W[j] = x; render(); }
+    list.onclick = function (e) {
+      var t = e.target, up = t.getAttribute("data-up"), dn = t.getAttribute("data-dn"), d = t.getAttribute("data-d");
+      if (up != null) { var i = W.indexOf(byK(up)); if (i > 0) swap(i, i - 1); }
+      else if (dn != null) { var j = W.indexOf(byK(dn)); if (j < W.length - 1) swap(j, j + 1); }
+      else if (d != null) { var a = byK(d); a._del = !a._del; render(); }
+    };
+    // ---- drag to reorder (works with mouse and touch; the row follows the pointer, a gap shows where it will land) ----
+    var drag = null;
+    list.addEventListener("pointerdown", function (e) {
+      var g = e.target.closest(".grip"); if (!g) return;
+      e.preventDefault();
+      var row = g.closest(".wrow"), r = row.getBoundingClientRect(), ph = document.createElement("div");
+      ph.className = "wph"; ph.style.height = r.height + "px"; row.parentNode.insertBefore(ph, row);
+      row.classList.add("drag"); row.style.cssText = "position:fixed;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px";
+      drag = { row: row, ph: ph, off: e.clientY - r.top, y: e.clientY, timer: setInterval(function () {
+        if (drag.y < 90) window.scrollBy(0, -16); else if (drag.y > window.innerHeight - 90) window.scrollBy(0, 16); else return;
+        place();
+      }, 16) };
+      window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+    });
+    function place() {
+      var rows = Array.prototype.filter.call(list.children, function (c) { return c !== drag.row && c !== drag.ph && c.classList.contains("wrow"); }), at = null;
+      for (var i = 0; i < rows.length; i++) { var b = rows[i].getBoundingClientRect(); if (drag.y < b.top + b.height / 2) { at = rows[i]; break; } }
+      list.insertBefore(drag.ph, at);
+    }
+    function mv(e) { if (!drag) return; drag.y = e.clientY; drag.row.style.top = (e.clientY - drag.off) + "px"; place(); }
+    function up() {
+      if (!drag) return;
+      clearInterval(drag.timer);
+      window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+      list.insertBefore(drag.row, drag.ph); drag.ph.remove(); drag.row.style.cssText = ""; drag.row.classList.remove("drag");
+      var keys = Array.prototype.map.call(list.querySelectorAll(".wrow"), function (r) { return +r.getAttribute("data-k"); });
+      drag = null; W = keys.map(byK); render();
+    }
+    // ---- select + bulk actions ----
+    function setSel(fn) { W.forEach(function (a) { a._sel = fn(a); }); render(); }
+    app.querySelector(".pick").onclick = function (e) {
+      var s = e.target.getAttribute("data-sel"), c = e.target.getAttribute("data-selc");
+      if (s === "all") setSel(function () { return true; });
+      else if (s === "none") setSel(function () { return false; });
+      else if (s === "blank") setSel(function (a) { return isBlank(a.title); });
+      else if (c != null) setSel(function (a) { return a.category === c; });
+    };
+    $("bapply").onclick = function () {
+      var c = $("bc").value; if (!c) { msg("Choose a category first.", "bad"); return; }
+      W.forEach(function (a) { if (a._sel) a.category = c; }); msg("", ""); render();
+    };
+    function toEnd(top) {
+      var s = W.filter(function (a) { return a._sel; }), o = W.filter(function (a) { return !a._sel; });
+      W = top ? s.concat(o) : o.concat(s); render();
+    }
+    $("btop").onclick = function () { toEnd(true); };
+    $("bbot").onclick = function () { toEnd(false); };
+    $("bdel").onclick = function () { W.forEach(function (a) { if (a._sel) a._del = true; }); render(); };
+    $("bclr").onclick = function () { setSel(function () { return false; }); };
     $("save").onclick = function () {
       var btn = this, gone = W.filter(function (a) { return a._del; });
       if (gone.length && !confirm("Delete " + gone.length + " work(s) permanently?")) return;
       var snapshot = clone(S), rm = [];
       gone.forEach(function (a) { [a.image, a.thumb].forEach(function (p) { if (p && safeRemove(p)) rm.push({ path: p, remove: true }); }); });
       run(btn, function () {
-        S.artworks = W.filter(function (a) { return !a._del; }).map(function (a) { var o = clone(a); delete o._del; o.title = (o.title || "").trim() || "Untitled"; return o; });
-        return publish(rm, "Edit works via site editor").then(function () { W = clone(S.artworks); render(); }, function (e) { S = snapshot; throw e; });
+        S.artworks = W.filter(function (a) { return !a._del; }).map(function (a) {
+          var o = clone(a); delete o._del; delete o._sel; delete o._k; o.title = (o.title || "").trim() || "Untitled"; return o;
+        });
+        return publish(rm, "Edit works via site editor").then(function () {
+          W = clone(S.artworks).map(function (a, i) { a._k = i; return a; }); render();
+        }, function (e) { S = snapshot; throw e; });
       });
     };
   }
