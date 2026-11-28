@@ -559,3 +559,7 @@ html[lang="ja"] .about p{word-break:auto-phrase;text-wrap:pretty}
 /* tape: top only on each artwork; none on home menu buttons */
 .menu a::before,.menu a::after{display:none!important}
 .art::after,.art:nth-child(2n)::after,.art:nth-child(4n)::after,.art:nth-child(2n+1)::after{display:none!important;content:none!important}
+
+/* footer: copyright on its own line, rights sentence never splits mid-word */
+footer .wrap > [data-i="rights"]{display:block;margin-top:4px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+html[lang="ja"] footer .wrap > [data-i="rights"]{font-size:13px;letter-spacing:.02em}
