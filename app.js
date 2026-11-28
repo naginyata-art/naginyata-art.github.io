@@ -122,9 +122,9 @@
     if(introClosed) return; introClosed = true;
     if(location.hash && location.hash !== "#home"){ skipRoute = true; location.hash = "#home"; }
     $("intro").classList.add("off");
-    // after the opening: NOW LOADING first, then the random artwork cut-in
+    // after the opening: one NOW LOADING screen (it already shows a random artwork)
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(calm){ show("home"); playCutIn(); } else { loadingScreen("home", playCutIn); }
+    if(calm){ show("home"); } else { loadingScreen("home"); }
     document.body.classList.remove("lock");
     try { sessionStorage.setItem("seen","1"); } catch(e){}
     setTimeout(function(){ $("intro").style.display = "none"; }, 700);
