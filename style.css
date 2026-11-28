@@ -341,3 +341,38 @@ footer{font-family:var(--hand2);font-size:15px;border-top:2px dashed rgba(255,14
 .ld-cap{margin-top:6px;font-family:var(--hand2);font-size:17px;color:#f0e6ff;border-top:2px dashed rgba(255,143,184,.5);padding-top:10px}
 @media(max-width:720px){#loading{flex-direction:column;gap:22px}.ld-art{width:46vw}.ld-side{width:84vw}.ld-mini{margin-bottom:12px}.ld-bar{margin-top:30px}}
 @media(prefers-reduced-motion:reduce){#loading{display:none!important}}
+
+
+/* ===== gallery-exhibition loading (museum style) ===== */
+:root{--serif:"Cormorant Garamond","Hiragino Mincho ProN","Times New Roman",serif;--cap:"Cinzel","Times New Roman",serif;--gold:#d8c08a}
+#loading{background:radial-gradient(ellipse at 35% 45%,#2e2640 0%,#17121f 78%);gap:7vw;color:#efe8f7}
+#loading::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+.ld-lines,.ld-art,.ld-side{display:none}
+.gl-grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.gl-frame{position:relative;flex:none;padding:14px;background:linear-gradient(135deg,#e7d6a8,#b99a55 45%,#e9d9ab);box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.5);animation:glIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes glIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.gl-mat{width:min(36vw,360px);aspect-ratio:3/4;overflow:hidden;background:#f4efe6;padding:18px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 4px 14px rgba(0,0,0,.25)}
+.gl-mat img{width:100%;height:100%;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.35);animation:kb 4s ease-out forwards}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.gl-plaque{position:relative;flex:none;width:min(40vw,400px);animation:glIn 1s cubic-bezier(.2,.8,.2,1) .2s both}
+.gl-ex{font-family:var(--cap);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.gl-title{margin:14px 0 14px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(34px,5.4vw,60px);line-height:1.02;letter-spacing:.005em;color:#fff}
+.gl-rule{width:64px;height:1px;background:var(--gold);margin-bottom:14px}
+.gl-meta{font-family:var(--serif);font-size:19px;line-height:1.5;color:#cfc6dc}
+.gl-mini{display:flex;gap:18px;margin:26px 0 0}
+.gl-mini figure{width:70px}
+.gl-mini img{width:70px;height:92px;object-fit:cover;border:5px solid #f4efe6;outline:1px solid rgba(216,192,138,.6);outline-offset:2px;box-shadow:0 8px 16px rgba(0,0,0,.5);opacity:0;animation:glIn .9s ease .6s both}
+.gl-mini figure:nth-child(2) img{animation-delay:.8s}
+.gl-mini figcaption{margin-top:6px;font-family:var(--serif);font-style:italic;font-size:12px;color:#a99fba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-prog{margin-top:34px}
+.gl-line{position:relative;height:1px;background:rgba(216,192,138,.35)}
+.gl-fill{position:relative;height:1px;width:0;background:var(--gold)}
+.gl-dia{position:absolute;right:-5px;top:-5px;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 12px rgba(216,192,138,.8)}
+.gl-pct{margin-top:12px;font-family:var(--cap);font-size:12px;letter-spacing:.3em;color:#a99fba}
+.gl-pct b{font-weight:500;color:var(--gold);font-size:15px}
+.gl-now{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:15px;color:#8f84a3}
+@media(max-width:720px){#loading{flex-direction:column;gap:22px}.gl-mat{width:52vw;padding:12px}.gl-frame{padding:9px}.gl-plaque{width:84vw;text-align:left}.gl-title{font-size:34px;margin:8px 0}.gl-mini{margin-top:14px}.gl-prog{margin-top:18px}.gl-now{margin-top:10px}}
+/* lightbox caption, museum label */
+#lb p{font-family:var(--serif);font-style:italic;font-size:20px;color:#efe8f7;letter-spacing:.02em}
+#lb .lb-img{border:14px solid #e7d6a8;outline:1px solid rgba(0,0,0,.4);box-shadow:0 30px 60px rgba(0,0,0,.65);transform:none;border-radius:2px}
+@keyframes lbIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}

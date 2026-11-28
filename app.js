@@ -54,7 +54,7 @@
     if(h==="work"){ loadEmbeds(); revealCards(); }
   }
   var routed = false, loadT = null, busy = false;
-  var tips = {home:"Back to the lobby", work:"Gallery stage", about:"Meet the artist", contact:"Quest board: send a request"};
+  var tips = {home:"Entrance", work:"The Gallery", about:"The Artist", contact:"Commissions"};
   function pick(n){
     var pool=(S.artworks||[]).filter(function(w){return w.image}), out=[];
     while(pool.length && out.length<n){ out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
@@ -64,15 +64,18 @@
     var ld=$("loading"), p=pick(3);
     if(!p.length){ show(h); return; }
     busy = true;
-    $("ldImg").src=p[0].image; $("ldNo").textContent="No."+(S.artworks.indexOf(p[0])+1);
-    $("ldMini").innerHTML=p.slice(1).map(function(w){return '<img src="'+esc(w.thumb||w.image)+'" alt="">'}).join("");
-    $("ldCap").textContent=(tips[h]||"")+" \u00B7 "+p[0].title+(p[0].category?" \u00B7 "+p[0].category:"");
-    if(S.avatar) $("ldRun").src=S.avatar;
+    var rom=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+    $("ldImg").src=p[0].image;
+    $("ldEx").textContent="Plate "+("0"+(S.artworks.indexOf(p[0])+1)).slice(-2)+" \u2014 "+(tips[h]||"");
+    $("ldTitle").textContent=p[0].title;
+    $("ldMeta").innerHTML=esc(S.name)+(p[0].year?", "+esc(p[0].year):"")+"<br>"+esc(p[0].category||"Illustration");
+    $("ldMini").innerHTML=p.slice(1).map(function(w,i){return '<figure><img src="'+esc(w.thumb||w.image)+'" alt=""><figcaption>'+rom[i+1]+'. '+esc(w.title)+'</figcaption></figure>'}).join("");
+    $("ldCap").textContent="Now preparing the exhibition";
     ld.className=""; void ld.offsetWidth; ld.className="on";
     var t0=Date.now(), DUR=1350, swapped=false;
     (function tick(){
       var k=Math.min(1,(Date.now()-t0)/DUR), v=Math.round(100*(1-Math.pow(1-k,2.2)));
-      $("ldFill").style.width=v+"%"; $("ldRun").style.left=v+"%"; $("ldPct").textContent=v;
+      $("ldFill").style.width=v+"%"; $("ldPct").textContent=("00"+v).slice(-3);
       if(k>=.85 && !swapped){ swapped=true; show(h); }
       if(k<1){ loadT=requestAnimationFrame(tick); }
       else { ld.className="out"; setTimeout(function(){ ld.className=""; busy=false; },380); }
