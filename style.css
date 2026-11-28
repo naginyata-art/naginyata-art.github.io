@@ -575,3 +575,17 @@ body.sub .hback{display:inline-flex}
 body.sub header .logo{display:none}
 section .back{display:none}
 @media(min-width:640px){body.sub header .logo{display:block;margin:0 auto 0 14px}.hback{margin-right:0}}
+
+/* page switcher in the pinned header (sub pages) */
+.hback{display:none!important}
+body.sub header .logo{display:block!important;margin:0}
+header .wrap{flex-wrap:wrap;row-gap:8px}
+.hnav{display:none;order:3;width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hnav::-webkit-scrollbar{display:none}
+body.sub .hnav{display:flex}
+.hnav a{flex:1 0 auto;text-align:center;padding:6px 12px;border-radius:999px;border:2px solid rgba(255,143,184,.5);color:var(--pink,#ff8fb8);font-family:var(--hand2);font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none}
+.hnav a.cur{background:var(--pink,#ff8fb8);border-color:var(--pink,#ff8fb8);color:#2f2a3a}
+header .wrap{height:auto;min-height:60px}
+body.sub header .wrap{padding-top:8px;padding-bottom:10px}
+.hnav a{flex:1 1 auto;padding:6px 8px;font-size:13px}
+@media(min-width:480px){.hnav a{font-size:14px;padding:6px 12px}}

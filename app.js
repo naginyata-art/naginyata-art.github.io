@@ -178,6 +178,7 @@
   function show(h){
     screens.forEach(function(s){ $(s).classList.toggle("on", s === h); });
     document.body.classList.toggle("sub", h !== "home");
+    document.querySelectorAll(".hnav a").forEach(function(x){ x.classList.toggle("cur", x.getAttribute("data-p")===h); });
     window.scrollTo(0,0);
     if(h==="work"){ loadEmbeds(); revealCards(); }
   }
