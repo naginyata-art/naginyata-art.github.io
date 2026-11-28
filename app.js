@@ -16,7 +16,7 @@
       sending:"Sending...",thanks:"Thank you! Your message has been sent.",fail:"Sorry, something went wrong. Please try again or DM on X.",
       tipHome:"Entrance",tipWork:"The Gallery",tipAbout:"The Artist",tipContact:"Commissions",langBtn:"\u65E5\u672C\u8A9E"},
     ja:{start:"\u30B9\u30BF\u30FC\u30C8",clickStart:"\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u958B\u59CB",home:"\u30DB\u30FC\u30E0",myWork:"\u4F5C\u54C1",aboutMe:"\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB",workWithMe:"\u3054\u4F9D\u983C",
-      lead:"\u30A4\u30E9\u30B9\u30C8\u306E\u3054\u4F9D\u983C\u3001\u30B3\u30E9\u30DC\u3001\u3084\u3055\u3057\u3044\u3054\u6328\u62F6\u3082\u6B53\u8FCE\u3067\u3059\u3002\u200B\u4F55\u3067\u3082\u6C17\u8EFD\u306B\u3069\u3046\u305E \u2728",
+      lead:"\u30A4\u30E9\u30B9\u30C8\u306E\u3054\u4F9D\u983C\u3001\u30B3\u30E9\u30DC\u3001\u3084\u3055\u3057\u3044\u3054\u6328\u62F6\u3082\u6B53\u8FCE\u3067\u3059\u3002\u4F55\u3067\u3082\u6C17\u8EFD\u306B\u3069\u3046\u305E \u2728",
       fName:"\u304A\u540D\u524D",fType:"\u3054\u4F9D\u983C\u306E\u7A2E\u985E",fMsg:"\u30E1\u30C3\u30BB\u30FC\u30B8",send:"\u9001\u4FE1\u3059\u308B",select:"\u9078\u629E\u3057\u3066\u304F\u3060\u3055\u3044\u2026",all:"\u3059\u3079\u3066",
       credit:"\u30AF\u30EC\u30B8\u30C3\u30C8",creditBy:"\u30B5\u30A4\u30C8\u5236\u4F5C",creditName:"\u30A4\u30ED\u30CF\u30DF\u30F3\u30C8\uFF08\u6E4A\u97F3\u30D2\u30ED\uFF09",rights:"\u4F5C\u54C1\u306E\u8457\u4F5C\u6A29\u306F\u3059\u3079\u3066\u4F5C\u8005\u306B\u5E30\u5C5E\u3057\u307E\u3059\u3002",soon:"\u8FD1\u65E5\u516C\u958B",empty:"\u3053\u306E\u30AB\u30C6\u30B4\u30EA\u306E\u4F5C\u54C1\u306F\u307E\u3060\u3042\u308A\u307E\u305B\u3093\u3002",hi:"\u3084\u3042\uFF01",
       prev:"\u524D\u3078",next:"\u6B21\u3078",close:"\u9589\u3058\u308B",
@@ -264,7 +264,7 @@
     var small = a.thumb || a.image; // small image for the grid, full image for the lightbox
     var th = small ? '<img loading="lazy" decoding="async" src="'+esc(small)+'" alt="'+esc(label)+'">' : '<div class="ph">'+esc(nameOf(a))+'</div>';
     var tag = a.sample ? '<span class="tag">SAMPLE</span>' : '';
-    return '<div class="art" tabindex="0" role="button" aria-label="'+esc(label)+'" data-i="'+i+'"><div class="thumb">'+th+'</div>'+tag+'<div class="cap">'+esc(nameOf(a))+(a.category?' · '+esc(catName(a.category)):'')+'</div></div>';
+    return '<div class="art" tabindex="0" role="button" aria-label="'+esc(label)+'" data-i="'+i+'"><div class="thumb">'+th+'</div>'+tag+'<div class="cap">'+esc(nameOf(a))+(a.category?'<span class="cc">'+esc(catName(a.category))+'</span>':'')+'</div></div>';
   }
   var lbList = [], lbIdx = 0;
   function showLB(i){

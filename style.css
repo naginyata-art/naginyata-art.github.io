@@ -505,3 +505,12 @@ footer .credit summary::after{content:" +"}
 footer .credit[open] summary::after{content:" \2212"}
 footer .credit p{margin:10px 0 0;font-size:13px}
 footer .credit b{color:var(--pink,#ff8fb8);font-weight:700}
+
+/* Japanese: no awkward breaks */
+#mascot i{white-space:nowrap;word-break:keep-all;line-break:strict}
+html[lang="ja"] .lead{text-wrap:wrap}
+.art .cap{word-break:keep-all;overflow-wrap:anywhere}
+.art .cap .cc{display:inline-block;white-space:nowrap}
+html[lang="ja"] .about p{word-break:auto-phrase;text-wrap:pretty}
+
+.art .cap .cc{display:block;white-space:nowrap;font-size:.82em;opacity:.75;margin-top:2px}
