@@ -496,3 +496,12 @@ html[lang="ja"] footer{font-size:14px;letter-spacing:.04em}
 .art,.art.in{margin:0;animation:none;transform:rotate(var(--r,0deg));opacity:1;will-change:auto}
 .art:hover,.art:focus-visible,.art.in:hover,.art.in:focus-visible{transform:rotate(var(--r,0deg)) scale(1.04) translateY(-4px)}
 .art .thumb::after{display:none}
+
+/* credits accordion */
+footer .credit{margin:12px auto 0;max-width:320px}
+footer .credit summary{cursor:pointer;list-style:none;display:inline-block;padding:3px 14px;border:1px dashed rgba(255,143,184,.5);border-radius:999px;font-size:12px;letter-spacing:.12em;color:var(--gray)}
+footer .credit summary::-webkit-details-marker{display:none}
+footer .credit summary::after{content:" +"}
+footer .credit[open] summary::after{content:" \2212"}
+footer .credit p{margin:10px 0 0;font-size:13px}
+footer .credit b{color:var(--pink,#ff8fb8);font-weight:700}
