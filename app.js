@@ -117,7 +117,9 @@
     var end = function(){ ci.className = ""; ci.onclick = null; };
     ci.onclick = end; setTimeout(end, 2900);
   }
+  var introClosed = false, lastLoad = 0;
   function closeIntro(){
+    if(introClosed) return; introClosed = true;
     if(location.hash && location.hash !== "#home"){ skipRoute = true; location.hash = "#home"; }
     $("intro").classList.add("off");
     // after the opening: NOW LOADING first, then the random artwork cut-in
@@ -189,7 +191,7 @@
   function loadingScreen(h, done){
     var ld=$("loading"), p=pick(3);
     if(!p.length){ show(h); if(done) done(); return; }
-    busy = true;
+    busy = true; lastLoad = Date.now();
     var rom=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
     if(ready[p[0].image] || !p[0].thumb){ $("ldImg").src=p[0].image; } else { $("ldImg").src=p[0].thumb; warm(p[0], (function(w){ return function(){ if($("loading").className==="on") $("ldImg").src=w.image; }; })(p[0])); }
     $("ldEx").textContent=tip(h);
@@ -210,6 +212,7 @@
   $("loading").addEventListener("click",function(){ /* tap to wait; no skip so the page always swaps under cover */ });
   function route(){
     if(skipRoute){ skipRoute = false; return; }
+    if(busy && Date.now() - lastLoad < 4000) return; // never restart a loading that is already running
     var h = (location.hash || "#home").slice(1);
     if(screens.indexOf(h) < 0) h = "home";
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
