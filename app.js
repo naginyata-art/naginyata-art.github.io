@@ -118,9 +118,11 @@
     ci.onclick = end; setTimeout(end, 2900);
   }
   function closeIntro(){
-    if(location.hash && location.hash !== "#home"){ location.hash = "#home"; }
-    playCutIn();
+    if(location.hash && location.hash !== "#home"){ skipRoute = true; location.hash = "#home"; }
     $("intro").classList.add("off");
+    // after the opening: NOW LOADING first, then the random artwork cut-in
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(calm){ show("home"); playCutIn(); } else { loadingScreen("home", playCutIn); }
     document.body.classList.remove("lock");
     try { sessionStorage.setItem("seen","1"); } catch(e){}
     setTimeout(function(){ $("intro").style.display = "none"; }, 700);
@@ -176,7 +178,7 @@
     window.scrollTo(0,0);
     if(h==="work"){ loadEmbeds(); revealCards(); }
   }
-  var routed = false, loadT = null, busy = false;
+  var routed = false, loadT = null, busy = false, skipRoute = false;
   function tip(h){ return t({home:"tipHome",work:"tipWork",about:"tipAbout",contact:"tipContact"}[h]); }
   function pick(n){
     var pool=(S.artworks||[]).filter(function(w){return w.image && ready[w.image]}), out=[];
@@ -184,9 +186,9 @@
     while(pool.length && out.length<n){ out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
     return out;
   }
-  function loadingScreen(h){
+  function loadingScreen(h, done){
     var ld=$("loading"), p=pick(3);
-    if(!p.length){ show(h); return; }
+    if(!p.length){ show(h); if(done) done(); return; }
     busy = true;
     var rom=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
     if(ready[p[0].image] || !p[0].thumb){ $("ldImg").src=p[0].image; } else { $("ldImg").src=p[0].thumb; warm(p[0], (function(w){ return function(){ if($("loading").className==="on") $("ldImg").src=w.image; }; })(p[0])); }
@@ -202,11 +204,12 @@
       $("ldFill").style.width=v+"%"; $("ldPct").textContent=("00"+v).slice(-3);
       if(k>=.85 && !swapped){ swapped=true; show(h); }
       if(k<1){ loadT=requestAnimationFrame(tick); }
-      else { ld.className="out"; setTimeout(function(){ ld.className=""; busy=false; },380); }
+      else { ld.className="out"; setTimeout(function(){ ld.className=""; busy=false; if(done) done(); },380); }
     })();
   }
   $("loading").addEventListener("click",function(){ /* tap to wait; no skip so the page always swaps under cover */ });
   function route(){
+    if(skipRoute){ skipRoute = false; return; }
     var h = (location.hash || "#home").slice(1);
     if(screens.indexOf(h) < 0) h = "home";
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
